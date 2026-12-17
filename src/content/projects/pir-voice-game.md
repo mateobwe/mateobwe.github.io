@@ -29,7 +29,7 @@ people*.
 - A **keyword-based intent engine** that understands actions and places, and **handles negation**:
   "je ne veux pas…" cancels the action instead of triggering it.
 - The **world map is modelled as a graph** of places and roads, so every place stays reachable.
-- **Sound design**: background ambiance per place, movement sounds, and combat music.
+- **Sound design**: background ambiance per place, movement sounds, and combat sounds that depend on the enemy.
 
 Early on, we prepared a survey for visually impaired players and sent it through two French
 organisations, **ASEI** and **UCRM**.
