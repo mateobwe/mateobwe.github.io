@@ -1,0 +1,34 @@
+---
+import Ket from '../Ket.astro';
+import Circuit from '../Circuit.astro';
+import { useTranslations, type PublishedLocale } from '../../i18n';
+interface Props { locale: PublishedLocale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<section class="section container" aria-labelledby="about">
+  <Ket label="about" id="about" />
+  <div class="about">
+    <div class="prose">
+      <p>{t('about.p1')}</p>
+      <p>{t('about.p2')}</p>
+    </div>
+    <aside class="card about__facts" aria-label={t('about.facts')}>
+      <p class="mono about__facts-title">{t('about.facts')}</p>
+      <ul class="mono">
+        <li>Quantum Engineering — Politecnico di Torino</li>
+        <li>INSA Toulouse — Cloud &amp; DevOps</li>
+        <li>{t('about.fact.english')}</li>
+      </ul>
+    </aside>
+  </div>
+  <Circuit locale={locale} />
+</section>
+<style>
+  .about { display: grid; grid-template-columns: 1fr minmax(16rem, 22rem); gap: var(--sp-8); align-items: start; }
+  .about__facts { padding: var(--sp-6); }
+  .about__facts-title { color: var(--accent); font-size: var(--fs-sm); margin-bottom: var(--sp-3); }
+  .about__facts ul { margin: 0; padding-left: 1.1rem; font-size: var(--fs-sm); display: grid; gap: var(--sp-2); }
+  .about__facts li::marker { content: '› '; color: var(--accent); }
+  @media (max-width: 52rem) { .about { grid-template-columns: 1fr; } }
+</style>

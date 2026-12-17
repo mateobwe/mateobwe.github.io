@@ -1,0 +1,81 @@
+---
+/** Education / experience as gates on a single qubit wire. Semantically an ordered list. */
+import { journey } from '../data/journey';
+import { useTranslations, type PublishedLocale } from '../i18n';
+interface Props { locale: PublishedLocale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<div class="circuit">
+  <h3 class="circuit__title">{t('journey.title')}</h3>
+  <p class="muted circuit__hint">{t('journey.hint')}</p>
+  <div class="circuit__scroll">
+    <span class="circuit__init mono" aria-hidden="true">|0⟩</span>
+    <ol class="circuit__wire">
+      {journey.map((s) => {
+        const txt = s[locale];
+        return (
+          <li class={`step step--${s.kind}`}>
+            <span class={`gate mono ${s.kind === 'now' ? 'gate--measure' : ''}`} aria-hidden="true">
+              {s.kind === 'now' ? (
+                <svg viewBox="0 0 32 24" width="30" height="22"><path d="M4 19a12 12 0 0 1 24 0" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 19 24 6" stroke="currentColor" stroke-width="1.8"/></svg>
+              ) : s.gate}
+            </span>
+            <div class="step__body">
+              <p class="step__org">{s.org}</p>
+              <p class="step__role">{txt.role}</p>
+              {txt.detail && <p class="step__detail muted">{txt.detail}</p>}
+              {s.when && <p class="step__when mono">{s.when}</p>}
+              {s.kind === 'now' && <p class="step__when mono">{t('journey.now')}</p>}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</div>
+<style>
+  .circuit { margin-top: var(--sp-12); }
+  .circuit__title { font-size: var(--fs-lg); }
+  .circuit__hint { font-size: var(--fs-sm); }
+  .circuit__scroll { position: relative; display: flex; align-items: flex-start; gap: var(--sp-3); padding-top: var(--sp-4); }
+  .circuit__init { color: var(--accent); padding-top: 0.6rem; white-space: nowrap; }
+  .circuit__wire {
+    list-style: none; margin: 0; padding: 0; flex: 1;
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-4);
+    position: relative;
+  }
+  /* the wire */
+  .circuit__wire::before {
+    content: ''; position: absolute; left: -0.75rem; right: 0; top: 1.4rem; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    opacity: 0.7;
+  }
+  .step { position: relative; display: grid; justify-items: center; text-align: center; gap: var(--sp-3); }
+  .gate {
+    position: relative; z-index: 1;
+    display: grid; place-items: center;
+    min-width: 2.8rem; height: 2.8rem; padding: 0 0.5rem;
+    background: var(--surface); color: var(--accent);
+    border: 1.5px solid var(--accent); border-radius: var(--radius-sm);
+    font-weight: 600; font-size: var(--fs-sm);
+    box-shadow: var(--glow);
+  }
+  .step--community .gate, .step--exchange .gate { color: var(--accent-2); border-color: var(--accent-2); }
+  .step__body p { margin: 0; }
+  .step__org { font-weight: 650; }
+  .step__role { font-size: var(--fs-sm); }
+  .step__detail { font-size: var(--fs-xs); }
+  .step__when { font-size: var(--fs-xs); color: var(--accent); margin-top: var(--sp-1) !important; }
+
+  @media (max-width: 52rem) {
+    .circuit__scroll { flex-direction: column; gap: 0; }
+    .circuit__init { padding: 0 0 var(--sp-2) 0.55rem; }
+    .circuit__wire { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr; gap: var(--sp-6); width: 100%; }
+    .circuit__wire::before {
+      left: 1.4rem; right: auto; top: -0.5rem; bottom: 0; width: 2px; height: auto;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    }
+    .step { grid-template-columns: auto 1fr; justify-items: start; text-align: left; align-items: start; gap: var(--sp-4); }
+  }
+</style>
