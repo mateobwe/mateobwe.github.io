@@ -44,3 +44,12 @@ export function pick<T extends { i18n?: Partial<Record<Locale, { title?: string;
 ): string {
   return data.i18n?.[locale]?.[field] ?? base;
 }
+
+/** Locale-aware date, e.g. "15 March 2026" / "15 mars 2026". Dates from content are UTC midnight. */
+export function formatDate(date: Date, locale: Locale, style: 'long' | 'month' = 'long'): string {
+  const opts: Intl.DateTimeFormatOptions =
+    style === 'long'
+      ? { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }
+      : { year: 'numeric', month: 'short', timeZone: 'UTC' };
+  return new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, opts).format(date);
+}

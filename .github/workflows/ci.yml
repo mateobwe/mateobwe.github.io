@@ -31,6 +31,8 @@ jobs:
         run: |
           test -f dist/index.html
           test -f dist/fr/index.html
+          test -f dist/projects/quizup/index.html
+          test -f dist/fr/projects/qutohack-2026/index.html
           test -f dist/bubblehunt/index.html
           test -f dist/bubblehunt/js/code.js
           test -f dist/bubblehunt/styles/styles.css

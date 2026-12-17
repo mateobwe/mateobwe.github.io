@@ -1,0 +1,30 @@
+---
+import Ket from '../Ket.astro';
+import { useTranslations, type PublishedLocale } from '../../i18n';
+interface Props { locale: PublishedLocale }
+const t = useTranslations(Astro.props.locale);
+---
+<section class="section container" aria-labelledby="lab">
+  <Ket label="lab" id="lab" />
+  <p class="muted prose">{t('lab.lead')}</p>
+  <article class="lab card" aria-labelledby="lab-bubblehunt">
+    <img src="/bubblehunt/images/image.png" alt="" width="450" height="400" loading="lazy" decoding="async" />
+    <div class="lab__body">
+      <p class="mono lab__kind">canvas · vanilla JS · v1.0</p>
+      <h3 id="lab-bubblehunt">BubbleHunt</h3>
+      <p class="muted">{t('lab.bubblehunt')}</p>
+      <a class="btn btn--solid" href="/bubblehunt/">{t('lab.play')} <span aria-hidden="true">▶</span></a>
+    </div>
+  </article>
+</section>
+<style>
+  .lab { display: grid; grid-template-columns: minmax(12rem, 18rem) 1fr; overflow: hidden; margin-top: var(--sp-8); }
+  .lab img { width: 100%; height: 100%; object-fit: cover; background: var(--surface-2); border-right: 1px solid var(--border); }
+  .lab__body { padding: var(--sp-8); display: grid; gap: var(--sp-3); align-content: center; justify-items: start; }
+  .lab__body p, .lab__body h3 { margin: 0; }
+  .lab__kind { font-size: var(--fs-xs); color: var(--accent); }
+  @media (max-width: 40rem) {
+    .lab { grid-template-columns: 1fr; }
+    .lab img { aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--border); }
+  }
+</style>
