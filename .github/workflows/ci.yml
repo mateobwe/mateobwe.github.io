@@ -61,3 +61,35 @@ jobs:
           grep -E '^\* |\[ERROR\]|\[404\]|Cannot find' lychee-report.md | head -40 | while IFS= read -r line; do
             echo "::error title=lychee::${line}"
           done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+
+  quality:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Accessibility (pa11y-ci — axe + HTML_CodeSniffer, WCAG 2 AA)
+        run: |
+          python3 -m http.server 8080 --directory dist >/dev/null 2>&1 &
+          sleep 1
+          npx -y pa11y-ci@5 --config .pa11yci.json --json > pa11y.json
+      - name: Annotate pa11y results
+        if: always()
+        run: node .github/scripts/pa11y-annotate.mjs
+      - name: Lighthouse CI (all categories ≥ 0.95)
+        if: always()
+        run: npx -y @lhci/cli@0.17 autorun
+      - name: Annotate Lighthouse results
+        if: always()
+        run: node .github/scripts/lhci-annotate.mjs

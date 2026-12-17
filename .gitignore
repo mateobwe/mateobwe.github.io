@@ -14,3 +14,9 @@ npm-debug.log*
 .env
 .env.*
 .DS_Store
+
+# Local test reports
+.lighthouseci/
+.lighthouseci-reports/
+pa11y.json
+lychee-report.md
