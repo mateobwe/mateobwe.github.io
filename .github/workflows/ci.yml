@@ -37,6 +37,7 @@ jobs:
             grep -q "/projects/$p/" dist/sitemap-0.xml
           done
           ! grep -rqi quizup dist
+          ! grep -rq 'TODO' dist --include='*.html'  # no placeholder may reach visitors
           test -f dist/404.html
           test -f dist/sitemap-index.xml
           test -f dist/robots.txt
