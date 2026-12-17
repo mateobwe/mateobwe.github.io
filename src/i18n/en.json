@@ -53,6 +53,5 @@
   "a11y.newTab": "(opens in a new tab)",
   "404.title": "State not found",
   "404.text": "This page collapsed into |∅⟩. Let's take you back.",
-  "404.home": "Back home",
-  "nav.home": "Mateo Blyweert, home"
+  "404.home": "Back home"
 }

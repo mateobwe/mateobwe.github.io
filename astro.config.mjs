@@ -22,5 +22,5 @@ export default defineConfig({
       customPages: ['https://mateobwe.github.io/bubblehunt/'],
     }),
   ],
-  build: { inlineStylesheets: 'auto' },
+  build: { inlineStylesheets: 'always' }, // CSS is tiny: inline it, no render-blocking request
 });

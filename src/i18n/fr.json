@@ -53,6 +53,5 @@
   "a11y.newTab": "(s'ouvre dans un nouvel onglet)",
   "404.title": "État introuvable",
   "404.text": "Cette page s'est effondrée en |∅⟩. On vous ramène.",
-  "404.home": "Retour à l'accueil",
-  "nav.home": "Mateo Blyweert, accueil"
+  "404.home": "Retour à l'accueil"
 }
