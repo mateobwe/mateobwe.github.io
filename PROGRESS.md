@@ -1,6 +1,7 @@
 # PROGRESS — portfolio v2 (branche `portfolio-v2`)
 
-_Dernière mise à jour : fin de PHASE 1, 17/12/2026 ~02:40 (Europe/Paris). **CI verte** sur `portfolio-v2` (typecheck + build + smoke test, run 49951994583)._
+_Dernière mise à jour : PHASE 2 en cours, 17/12/2026 (Europe/Paris). **CI verte** sur `3fd8f2c` (typecheck + build + smoke test)._
+
 
 ## ⚠️ À lire d'abord
 - **Le build Astro ne tourne pas en local sur ce PC** : la politique de contrôle d'application
@@ -30,11 +31,14 @@ _Dernière mise à jour : fin de PHASE 1, 17/12/2026 ~02:40 (Europe/Paris). **CI
 - [x] README (5 lignes) + exemples commentés dans `docs/examples/`.
 
 ## Reste à faire (PHASE 2)
-5. [ ] Sections de la home : hero + **sphère de Bloch** (SVG + petite île JS, vecteur suit la souris,
+5. [x] Sections de la home : hero + **sphère de Bloch** (SVG + petite île JS, vecteur suit la souris,
        statique si `prefers-reduced-motion`), |about⟩ avec **parcours en circuit quantique**
        (portes sur un fil), |projects⟩ (cartes + effet « superposition » au survol),
        |credentials⟩ (vitrine très visible, slot « à venir »), |lab⟩ (BubbleHunt), |contact⟩.
        Pages détail `src/pages/projects/[slug].astro` + `src/pages/fr/projects/[slug].astro`.
+       → Fait : `BlochSphere.astro` + `lib/bloch.ts` (projection testée : erreur aller-retour ~1e-14),
+       `Circuit.astro` + `data/journey.ts`, `ProjectCard.astro`, `sections/*`, `pages/ProjectPage.astro`.
+       Non vérifié visuellement (pas de build local) : à relire dans le navigateur au matin.
 6. [ ] i18n : déplacer tous les textes de sections dans en/fr.json ; SEO : image OG `public/og.png`
        (référencée par `BaseLayout` mais **pas encore créée**), robots.txt, vérifier sitemap.
 7. [ ] `deploy.yml` (push `main` → build → `actions/upload-pages-artifact` → `actions/deploy-pages`) ;
@@ -43,8 +47,7 @@ _Dernière mise à jour : fin de PHASE 1, 17/12/2026 ~02:40 (Europe/Paris). **CI
 9. [ ] Récap final ici : TODO(mateo), comment merger, activer Pages (Settings → Pages → Source : GitHub Actions).
 
 ## Prochaine étape exacte
-Le dernier run CI était vert. Après chaque push, revérifier le run (commande ci-dessus) ; s'il est rouge, corriger
-d'abord. Puis attaquer le point 5 en commençant par `src/components/BlochSphere.astro`.
+Point 6 : image OG `public/og.png`, robots.txt, page 404, JSON-LD, dernières chaînes en dur → i18n.
 
 ## TODO(mateo) — infos à fournir
 - [ ] Liens GitHub, LinkedIn, e-mail (section contact + footer).
