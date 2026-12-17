@@ -1,14 +1,11 @@
 ---
-import { useTranslations, type PublishedLocale } from '../i18n';
+import type { PublishedLocale } from '../i18n';
 interface Props { locale: PublishedLocale }
-const t = useTranslations(Astro.props.locale);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container site-footer__inner mono">
     <span>© {year} Mateo Blyweert</span>
-    <span class="muted">{t('footer.built')}</span>
-    <a href="https://github.com/mateobwe/mateobwe.github.io">{t('footer.source')}</a>
   </div>
 </footer>
 <style>

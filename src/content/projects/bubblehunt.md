@@ -16,6 +16,5 @@ i18n:
     summary: Un petit jeu canvas en JavaScript natif — déplacez la bulle bleue avec la souris pour attraper les bulles vertes.
 ---
 
-BubbleHunt was the first version of this website: a canvas game written in plain JavaScript,
-with a start screen, levels, lives, a timer and a final score. It is kept as-is in the
-[Lab](/bubblehunt/).
+BubbleHunt is a canvas game written in plain JavaScript, with a start screen, levels, lives,
+a timer and a final score. Steer the blue bubble with your mouse and catch the green ones.

@@ -10,21 +10,16 @@ const links = [
   contact.email && { label: t('contact.email'), href: `mailto:${contact.email}`, mono: contact.email },
 ].filter((l): l is { label: string; href: string; mono: string } => Boolean(l));
 ---
-<section class="section container" aria-labelledby="contact">
+{links.length > 0 && <section class="section container" aria-labelledby="contact">
   <Ket label="contact" id="contact" />
-  <p class="prose">{t('contact.lead')}</p>
-  {links.length > 0 ? (
-    <ul class="contact" role="list">
-      {links.map((l) => (
-        <li><a class="contact__link card" href={l.href}><span class="contact__label">{l.label}</span><span class="mono muted">{l.mono}</span></a></li>
-      ))}
-    </ul>
-  ) : (
-    <p class="muted mono">{t('contact.pending')}</p>
-  )}
-</section>
+  <ul class="contact" role="list">
+    {links.map((l) => (
+      <li><a class="contact__link card" href={l.href}><span class="contact__label">{l.label}</span><span class="mono muted">{l.mono}</span></a></li>
+    ))}
+  </ul>
+</section>}
 <style>
-  .contact { list-style: none; padding: 0; margin: var(--sp-6) 0 0; display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  .contact { list-style: none; padding: 0; margin: var(--sp-8) 0 0; display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
   .contact__link { display: grid; gap: var(--sp-1); padding: var(--sp-4) var(--sp-6); text-decoration: none; color: var(--text); }
   .contact__link:hover { border-color: var(--accent); }
   .contact__label { font-weight: 600; }

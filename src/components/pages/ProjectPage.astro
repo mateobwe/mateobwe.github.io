@@ -11,7 +11,6 @@ const d = project.data;
 const title = pick(d, 'title', locale, d.title);
 const summary = pick(d, 'summary', locale, d.summary);
 const { Content } = await render(project);
-const contentNote = t('projects.contentLang');
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
 <BaseLayout locale={locale} title={title} description={summary} image={d.cover}>
@@ -29,7 +28,6 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     {d.cover && <img class="project__cover card" src={d.cover} alt="" width="450" height="400" />}
     <div class="project__grid">
       <div class="prose project__content" lang="en">
-        {contentNote && <p class="project__note mono" lang={locale}>{contentNote}</p>}
         <Content />
       </div>
       {(d.stack.length > 0 || d.links.length > 0) && (
@@ -69,7 +67,6 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
   .project__tags, .project__stack { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
   .project__cover { width: 100%; max-height: 24rem; object-fit: cover; margin-bottom: var(--sp-8); }
   .project__grid { display: grid; grid-template-columns: 1fr minmax(14rem, 18rem); gap: var(--sp-12); align-items: start; }
-  .project__note { font-size: var(--fs-sm); color: var(--text-muted); border-left: 2px solid var(--accent-2); padding-left: var(--sp-3); }
   .project__side { padding: var(--sp-6); display: grid; gap: var(--sp-3); }
   .project__side h2 { font-size: var(--fs-sm); color: var(--accent); margin: 0; font-weight: 500; }
   .project__links { list-style: none; padding: 0; margin: 0 0 var(--sp-2); display: grid; gap: var(--sp-2); }

@@ -16,7 +16,6 @@ const t = useTranslations(Astro.props.locale);
   </div>
   <div class="hero__visual">
     <BlochSphere label={t('hero.bloch.label')} />
-    <p class="hero__hint mono muted" aria-hidden="true">// {t('hero.bloch.hint')}</p>
   </div>
 </section>
 <style>
@@ -29,11 +28,9 @@ const t = useTranslations(Astro.props.locale);
   .hero__lead { font-size: var(--fs-lg); color: var(--text-muted); max-width: 38ch; }
   .hero__cta { display: flex; gap: var(--sp-3); flex-wrap: wrap; margin-top: var(--sp-6); }
   .hero__visual { display: grid; justify-items: center; gap: var(--sp-2); }
-  .hero__hint { font-size: var(--fs-xs); margin: 0; }
   @media (max-width: 52rem) {
     .hero { grid-template-columns: 1fr; gap: var(--sp-8); min-height: 0; padding-block: var(--sp-12); }
     .hero__visual { order: -1; }
     .hero__visual :global(svg) { width: min(70vw, 260px); }
   }
-  @media (hover: none) { .hero__hint { display: none; } }
 </style>
