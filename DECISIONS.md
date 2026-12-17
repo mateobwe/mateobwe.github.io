@@ -23,7 +23,7 @@ Choix faits en autonomie (nuit du 16→17 déc. 2026). Tout est réversible ; ri
 ## Content collections
 - `projects` : `title, summary, date?, tags, stack, links[{label, href}], cover?, featured,
   draft, order` + bloc optionnel `i18n.fr / i18n.ja` pour surcharger title/summary.
-  - **`date` est optionnelle** : je n'invente pas de date (QuizUp, BubbleHunt → TODO).
+  - **`date` est optionnelle** : je n'invente pas de date (BubbleHunt → TODO).
   - **`links` est une liste `{label, href}`** plutôt qu'un objet figé : un projet peut avoir
     repo, démo, slides… sans toucher au schéma.
 - `credentials` : `title, issuer, issuedOn?, type: badge|certificate|award, verifyUrl?, image?,

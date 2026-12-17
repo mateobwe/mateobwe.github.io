@@ -26,8 +26,6 @@ sur `/`, `/fr/` et `/projects/qutohack-2026/`._
 
 ## TODO(mateo) — infos à fournir
 - [ ] **Contact** : GitHub, LinkedIn, e-mail → `src/data/profile.ts` (section masquée tant que vide).
-- [ ] **QuizUp** : date, stack, liens, rôle, contexte, résultats → `src/content/projects/quizup.md`
-      (le résumé et la page affichent des « TODO(mateo) » visibles, comme demandé).
 - [ ] **QuTOHack 2026** : problème traité, approche, résultat, stack, liens → `qutohack-2026.md` (TODO visibles).
 - [ ] **BubbleHunt** : date de création → `bubblehunt.md` (sinon la carte affiche « — »).
 - [ ] **Certificat QuTOHack** : déposer le fichier dans `public/credentials/`, puis dans
@@ -49,7 +47,7 @@ sur `/`, `/fr/` et `/projects/qutohack-2026/`._
 - [x] `_inbox/` et `reprise.bat` dans `.gitignore`.
 - [x] Squelette Astro 7.5 + TypeScript strict + `@astrojs/sitemap` + `@astrojs/check`.
 - [x] Schémas Zod `projects` et `credentials` (`src/content.config.ts`).
-- [x] Contenus : `quizup`, `qutohack-2026`, `bubblehunt` ; credentials IBM ×2 + QuTOHack (upcoming).
+- [x] Contenus : `qutohack-2026`, `bubblehunt` ; credentials IBM ×2 + QuTOHack (upcoming).
 - [x] Images des badges extraites des PDF → `public/credentials/`.
 - [x] i18n : `src/i18n/{en,fr,ja}.json` + helpers (`useTranslations`, `localizePath`, `pick`). JA vide, non publié.
 - [x] Design system : `src/styles/tokens.css` (sombre par défaut + clair), `global.css`, utilitaires `.ket`, `.card`, `.tag`, `.btn`.

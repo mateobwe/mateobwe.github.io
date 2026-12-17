@@ -31,7 +31,7 @@ jobs:
         run: |
           test -f dist/index.html
           test -f dist/fr/index.html
-          test -f dist/projects/quizup/index.html
+          test -f dist/projects/qutohack-2026/index.html
           test -f dist/fr/projects/qutohack-2026/index.html
           test -f dist/404.html
           test -f dist/sitemap-index.xml

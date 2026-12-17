@@ -26,7 +26,7 @@ const projects = defineCollection({
     tags: z.array(z.string()).default([]),
     stack: z.array(z.string()).default([]),
     links: z.array(link).default([]),
-    /** Path under /public, e.g. /projects/quizup.png */
+    /** Path under /public, e.g. /projects/my-project.png */
     cover: z.string().optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
