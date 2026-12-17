@@ -1,0 +1,77 @@
+---
+/** Project detail page, shared by every locale. The Markdown body is the page content. */
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useTranslations, localizePath, pick, formatDate, type PublishedLocale } from '../../i18n';
+
+interface Props { project: CollectionEntry<'projects'>; locale: PublishedLocale }
+const { project, locale } = Astro.props;
+const t = useTranslations(locale);
+const d = project.data;
+const title = pick(d, 'title', locale, d.title);
+const summary = pick(d, 'summary', locale, d.summary);
+const { Content } = await render(project);
+const contentNote = t('projects.contentLang');
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+---
+<BaseLayout locale={locale} title={title} description={summary} image={d.cover}>
+  <article class="project container">
+    <p class="mono"><a href={localizePath('/#projects', locale)}>← {t('projects.back')}</a></p>
+    <header class="project__head">
+      <p class="project__meta mono">
+        <span aria-hidden="true">|</span>{project.id}<span aria-hidden="true">⟩</span>
+        {d.date && <> · <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, locale)}</time></>}
+      </p>
+      <h1>{title}</h1>
+      <p class="project__summary muted">{summary}</p>
+      {d.tags.length > 0 && <ul class="project__tags" role="list">{d.tags.map((tag) => <li class="tag">{tag}</li>)}</ul>}
+    </header>
+    {d.cover && <img class="project__cover card" src={d.cover} alt="" width="450" height="400" />}
+    <div class="project__grid">
+      <div class="prose project__content" lang="en">
+        {contentNote && <p class="project__note mono" lang={locale}>{contentNote}</p>}
+        <Content />
+      </div>
+      {(d.stack.length > 0 || d.links.length > 0) && (
+        <aside class="project__side card">
+          {d.stack.length > 0 && (
+            <>
+              <h2 class="mono">{t('projects.stack')}</h2>
+              <ul role="list" class="project__stack">{d.stack.map((s) => <li class="tag">{s}</li>)}</ul>
+            </>
+          )}
+          {d.links.length > 0 && (
+            <>
+              <h2 class="mono">{t('projects.links')}</h2>
+              <ul role="list" class="project__links">
+                {d.links.map((l) => (
+                  <li>
+                    {isExternal(l.href) ? (
+                      <a href={l.href} rel="noopener noreferrer" target="_blank">{l.label}<span class="visually-hidden"> {t('a11y.newTab')}</span> ↗</a>
+                    ) : (
+                      <a href={l.href}>{l.label} →</a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </aside>
+      )}
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .project { padding-block: var(--sp-12); }
+  .project__head { margin-block: var(--sp-8); }
+  .project__meta { color: var(--accent); font-size: var(--fs-sm); }
+  .project__summary { font-size: var(--fs-lg); max-width: 60ch; }
+  .project__tags, .project__stack { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .project__cover { width: 100%; max-height: 24rem; object-fit: cover; margin-bottom: var(--sp-8); }
+  .project__grid { display: grid; grid-template-columns: 1fr minmax(14rem, 18rem); gap: var(--sp-12); align-items: start; }
+  .project__note { font-size: var(--fs-sm); color: var(--text-muted); border-left: 2px solid var(--accent-2); padding-left: var(--sp-3); }
+  .project__side { padding: var(--sp-6); display: grid; gap: var(--sp-3); }
+  .project__side h2 { font-size: var(--fs-sm); color: var(--accent); margin: 0; font-weight: 500; }
+  .project__links { list-style: none; padding: 0; margin: 0 0 var(--sp-2); display: grid; gap: var(--sp-2); }
+  @media (max-width: 52rem) { .project__grid { grid-template-columns: 1fr; } }
+</style>

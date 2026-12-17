@@ -1,0 +1,20 @@
+---
+import Ket from '../Ket.astro';
+import ProjectCard from '../ProjectCard.astro';
+import { getProjects } from '../../lib/content';
+import { useTranslations, type PublishedLocale } from '../../i18n';
+interface Props { locale: PublishedLocale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const projects = await getProjects();
+---
+<section class="section container" aria-labelledby="projects">
+  <Ket label="projects" id="projects" />
+  <p class="muted prose">{t('projects.lead')}</p>
+  <ul class="grid" role="list">
+    {projects.map((p) => <li><ProjectCard project={p} locale={locale} /></li>)}
+  </ul>
+</section>
+<style>
+  .grid { list-style: none; padding: 0; margin: var(--sp-8) 0 0; display: grid; gap: var(--sp-8); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+</style>
