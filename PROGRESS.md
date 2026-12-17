@@ -40,8 +40,11 @@ second brief). Résultat CI : voir « Vérifications » ci-dessous._
     de chaque page dans le sitemap vérifiée en CI ; la CI échoue si un `TODO` apparaît dans une page publiée.
 
 ## Vérifications
-- CI : voir le dernier run de la branche (typecheck, build, smoke tests + sitemap, lychee liens et
-  ancres, axe 2 thèmes, Lighthouse ≥ 0,95). _Résultat du dernier run noté ci-dessous._
+- **CI verte** sur `5ad50db` (run 50072949687) : typecheck, build, smoke tests (chaque page
+  projet EN + FR, présence dans le sitemap, aucun « quizup » ni « TODO » dans le HTML publié),
+  lychee liens + ancres, axe-core sans violation (10 pages × thèmes sombre et clair), Lighthouse ≥ 0,95
+  sur la home EN/FR et les 6 pages projet.
+- Chaque section a eu son run vert (sections 2 et 5 vérifiées ensemble, cf. DECISIONS).
 
 ## TODO(mateo) — restants (aucun n'est visible sur le site)
 - [ ] **BubbleHunt** : date de création, si tu veux qu'elle s'affiche → `src/content/projects/bubblehunt.md`.
