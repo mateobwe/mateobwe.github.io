@@ -1,44 +1,64 @@
 # PROGRESS — portfolio v2 (branche `portfolio-v2`)
 
-_Récap final, 17/12/2026 (Europe/Paris). Toutes les tâches 1→9 sont faites. **CI verte** sur la
-branche : typecheck, build, liens, axe 0 violation (2 thèmes), Lighthouse **100/100/100/100**
-sur `/`, `/fr/` et `/projects/qutohack-2026/`._
+_Mis à jour le 17/12/2026 (après-midi) : corrections et ajout de projets (sections 1 à 11 du
+second brief). Résultat CI : voir « Vérifications » ci-dessous._
 
 ## ⚠️ À lire d'abord
-- **Le build Astro ne tourne pas en local sur ce PC** : la politique de contrôle d'application
-  Windows bloque les binaires natifs non signés (rolldown, compilateur Astro). Je ne l'ai pas
-  contournée ; tout est vérifié dans GitHub Actions. Pour développer en local : autoriser ces
-  fichiers, ou utiliser WSL / Docker / Codespaces. Détails : `DECISIONS.md` § « Environnement local ».
-- **Rien n'a été vu dans un vrai navigateur** (à part l'image OG). Les tests automatiques passent,
-  mais relis le rendu visuel (hero, circuit, cartes, vitrine) avant de merger.
-- État CI (sans authentification) :
+- **Le build Astro ne tourne pas en local sur ce PC** (contrôle d'application Windows, non
+  contourné) : tout est vérifié dans GitHub Actions. Détails : `DECISIONS.md` § « Environnement local ».
+- **Pas vu dans un vrai navigateur.** Seuls le circuit (aperçu reconstruit avec le vrai CSS, desktop
+  et mobile, thèmes sombre et clair) et les images de couverture ont été rendus avec Chrome headless.
+  Relis le reste (hero, cartes, filtre, vitrine) avant de merger.
+- État CI (sans authentification, limite 60 requêtes/heure) :
   `curl -s "https://api.github.com/repos/mateobwe/mateobwe.github.io/actions/runs?branch=portfolio-v2&per_page=2"`
   puis `…/actions/runs/<id>/jobs` et `…/check-runs/<job_id>/annotations`.
 
 ## Merger et mettre en ligne
-1. Relire la branche : `git log main..portfolio-v2 --oneline`, puis ouvrir une PR `portfolio-v2 → main`
-   (la CI tourne sur la PR).
-2. Remplir les TODO(mateo) ci-dessous (au minimum les liens de contact).
-3. GitHub → **Settings → Pages → Build and deployment → Source : « GitHub Actions »**.
-   (Sans ça, Pages continue de servir `main` tel quel, et la racine n'aurait plus d'`index.html`.)
-4. Merger la PR. `deploy.yml` builde et déploie. Vérifier https://mateobwe.github.io/ et
+1. Relire la branche : `git log main..portfolio-v2 --oneline`, puis ouvrir une PR `portfolio-v2 → main`.
+2. GitHub → **Settings → Pages → Build and deployment → Source : « GitHub Actions »**, **avant**
+   de merger (sinon Pages sert `main` tel quel, et la racine n'aurait plus d'`index.html`).
+3. Merger la PR. `deploy.yml` builde et déploie. Vérifier https://mateobwe.github.io/ et
    https://mateobwe.github.io/bubblehunt/.
 
-## TODO(mateo) — infos à fournir
-- [ ] **Contact** : GitHub, LinkedIn, e-mail → `src/data/profile.ts` (section masquée tant que vide).
-- [ ] **QuTOHack 2026** : problème traité, approche, résultat, stack, liens → `qutohack-2026.md` (TODO visibles).
-- [ ] **BubbleHunt** : date de création → `bubblehunt.md` (sinon la carte affiche « — »).
+## Fait — corrections et ajout de projets
+1. **QuizUp supprimé** partout (contenu, CI, docs). `git grep -i quizup` ne renvoie rien, et la
+   CI échoue si « quizup » réapparaît dans `dist/`. L'image OG et le JSON-LD ne le mentionnaient pas.
+2. **Textes « méta » retirés** (EN/FR, clés i18n supprimées) — liste exacte dans DECISIONS.md.
+3. **Parcours** : 6 étapes chronologiques sur un circuit à **deux fils** ; GEISER et Forum by INSA
+   sont des portes **contrôlées par le fil INSA**.
+4. **About** : langues (FR, ES, EN TOEIC 990, DE) et compétences techniques.
+5. **Contact** : GitHub et LinkedIn ; e-mail vide, donc non affiché.
+6. **QuTOHack 2026** réécrit depuis le README du repo, figure GHZ-20 (Emerald) en couverture.
+7. **FirePulse** (moteur de détection) vérifié dans le code ; aucune métrique de modèle.
+8. **Sound Quest (PIR)** depuis le rapport, les slides et le repo ; graphique du benchmark TTS en couverture.
+9. **Contrôleur auto-adaptatif Kubernetes (SDCI)** vérifié dans le code ; couverture abstraite (boucle MAPE-K).
+10. **Analyse Spotify (AEVD)** depuis le rapport et le code R ; **repo privé → aucun lien affiché** ;
+    projet créé (analyse aboutie avec rapport et conclusions), **non featured** (analyse
+    exploratoire de cours, sans modèle).
+11. Ordre QuTOHack → FirePulse → PIR → SDCI → Spotify → BubbleHunt ; tags harmonisés ; **filtre par
+    tag** accessible ; toutes les pages projet (EN + 1 FR) dans axe, pa11y et Lighthouse ; présence
+    de chaque page dans le sitemap vérifiée en CI ; la CI échoue si un `TODO` apparaît dans une page publiée.
+
+## Vérifications
+- CI : voir le dernier run de la branche (typecheck, build, smoke tests + sitemap, lychee liens et
+  ancres, axe 2 thèmes, Lighthouse ≥ 0,95). _Résultat du dernier run noté ci-dessous._
+
+## TODO(mateo) — restants (aucun n'est visible sur le site)
+- [ ] **BubbleHunt** : date de création, si tu veux qu'elle s'affiche → `src/content/projects/bubblehunt.md`.
+- [ ] **SDCI** : date du projet (non trouvée dans le README ; je n'ai pas utilisé les dates de commit)
+      → `src/content/projects/sdci-kubernetes-controller.md`.
 - [ ] **Certificat QuTOHack** : déposer le fichier dans `public/credentials/`, puis dans
       `qutohack-2026-participation.md` : `status: obtained`, `issuedOn`, `file`, `image`.
-- [ ] **Parcours** : dates et ordre réel (Sopra Steria, Hamburg, GEISER, début du Master) → `src/data/journey.ts`.
-- [ ] **Japonais** : `src/i18n/ja.json` + ajouter `ja` dans `astro.config.mjs` et `PUBLISHED_LOCALES`
-      (il faudra aussi créer `src/pages/ja/…`, sur le modèle de `src/pages/fr/`).
+- [ ] **Repo Spotify privé** : s'il devient public, ajouter le lien dans `spotify-data-analysis.md`.
+- [ ] **Japonais** : `src/i18n/ja.json` + `ja` dans `astro.config.mjs` et `PUBLISHED_LOCALES`
+      (+ `src/pages/ja/…` sur le modèle de `src/pages/fr/`).
 
 ## Points ouverts
 - **pa11y-ci** (non bloquant) signale des erreurs de contraste qu'axe-core et Lighthouse ne
   reproduisent pas (cf. DECISIONS). À vérifier à l'œil ou avec l'extension axe DevTools.
-- Les actions `upload/download-artifact`, `upload-pages-artifact` et `deploy-pages` peuvent
-  afficher un avertissement de dépréciation Node 20 ; sans impact aujourd'hui.
+- **README du repo Spotify** : il décrit un autre jeu de données (30 000 morceaux, Kaggle) que
+  celui réellement utilisé (114 000 morceaux, Hugging Face, cf. rapport). La page suit le rapport.
+- Avertissements de dépréciation Node 20 sur certaines actions GitHub ; sans impact aujourd'hui.
 
 ## Fait (PHASE 1)
 - [x] Audit du repo, branche `portfolio-v2`, `DECISIONS.md`, `PROGRESS.md`.
