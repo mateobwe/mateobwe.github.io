@@ -38,5 +38,8 @@
   "404.text": "This page collapsed into |∅⟩. Let's take you back.",
   "404.home": "Back home",
   "about.languages": "Languages",
-  "about.skills": "Technical skills"
+  "about.skills": "Technical skills",
+  "projects.filter.label": "Filter projects by topic",
+  "projects.filter.all": "all",
+  "projects.filter.count": "{n} projects shown"
 }

@@ -38,5 +38,8 @@
   "404.text": "Cette page s'est effondrée en |∅⟩. On vous ramène.",
   "404.home": "Retour à l'accueil",
   "about.languages": "Langues",
-  "about.skills": "Compétences techniques"
+  "about.skills": "Compétences techniques",
+  "projects.filter.label": "Filtrer les projets par thème",
+  "projects.filter.all": "tous",
+  "projects.filter.count": "{n} projets affichés"
 }

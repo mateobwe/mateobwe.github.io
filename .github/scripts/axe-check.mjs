@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const base = process.env.BASE_URL ?? 'http://localhost:8080';
-const paths = ['/', '/fr/', '/projects/qutohack-2026/', '/404.html'];
+const paths = ['/', '/fr/', '/projects/qutohack-2026/', '/projects/firepulse/', '/projects/pir-voice-game/', '/projects/sdci-kubernetes-controller/', '/projects/spotify-data-analysis/', '/projects/bubblehunt/', '/fr/projects/firepulse/', '/404.html'];
 
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome',

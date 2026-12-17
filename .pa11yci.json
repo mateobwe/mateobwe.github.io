@@ -1,18 +1,34 @@
 {
   "defaults": {
     "standard": "WCAG2AA",
-    "runners": ["axe", "htmlcs"],
+    "runners": [
+      "axe",
+      "htmlcs"
+    ],
     "timeout": 60000,
-    "chromeLaunchConfig": { "args": ["--no-sandbox", "--disable-setuid-sandbox"] }
+    "chromeLaunchConfig": {
+      "args": [
+        "--no-sandbox",
+        "--disable-setuid-sandbox"
+      ]
+    }
   },
   "urls": [
     "http://localhost:8080/",
     "http://localhost:8080/fr/",
     "http://localhost:8080/projects/qutohack-2026/",
+    "http://localhost:8080/projects/firepulse/",
+    "http://localhost:8080/projects/pir-voice-game/",
+    "http://localhost:8080/projects/sdci-kubernetes-controller/",
+    "http://localhost:8080/projects/spotify-data-analysis/",
+    "http://localhost:8080/projects/bubblehunt/",
     "http://localhost:8080/404.html",
     {
       "url": "http://localhost:8080/",
-      "actions": ["click element [data-theme-toggle]", "wait for element html[data-theme=light] to be added"]
+      "actions": [
+        "click element [data-theme-toggle]",
+        "wait for element html[data-theme=light] to be added"
+      ]
     }
   ]
 }

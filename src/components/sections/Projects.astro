@@ -2,17 +2,58 @@
 import Ket from '../Ket.astro';
 import ProjectCard from '../ProjectCard.astro';
 import { getProjects } from '../../lib/content';
-import type { PublishedLocale } from '../../i18n';
+import { useTranslations, type PublishedLocale } from '../../i18n';
 interface Props { locale: PublishedLocale }
 const { locale } = Astro.props;
+const t = useTranslations(locale);
 const projects = await getProjects();
+// Tags in order of first appearance (projects are already sorted by `order`).
+const tags = [...new Set(projects.flatMap((p) => p.data.tags))];
 ---
 <section class="section container" aria-labelledby="projects">
   <Ket label="projects" id="projects" />
+  {/* Progressive enhancement: the filter stays hidden (all projects visible) until the script runs. */}
+  <div class="filters" role="group" aria-label={t('projects.filter.label')} data-filters hidden>
+    <button type="button" class="filter mono" aria-pressed="true" data-tag="">{t('projects.filter.all')}</button>
+    {tags.map((tag) => <button type="button" class="filter mono" aria-pressed="false" data-tag={tag}>{tag}</button>)}
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-filter-status data-template={t('projects.filter.count')}></p>
   <ul class="grid" role="list">
-    {projects.map((p) => <li><ProjectCard project={p} locale={locale} /></li>)}
+    {projects.map((p) => <li data-tags={p.data.tags.join('|')}><ProjectCard project={p} locale={locale} /></li>)}
   </ul>
 </section>
+<script>
+  for (const group of document.querySelectorAll<HTMLElement>('[data-filters]')) {
+    const section = group.closest('section')!;
+    const items = [...section.querySelectorAll<HTMLLIElement>('li[data-tags]')];
+    const status = section.querySelector<HTMLElement>('[data-filter-status]')!;
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>('button[data-tag]')];
+    group.hidden = false;
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset.tag ?? '';
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === btn));
+        let shown = 0;
+        for (const li of items) {
+          const match = tag === '' || (li.dataset.tags ?? '').split('|').includes(tag);
+          li.hidden = !match;
+          if (match) shown++;
+        }
+        status.textContent = (status.dataset.template ?? '{n}').replace('{n}', String(shown));
+      });
+    }
+  }
+</script>
 <style>
+  .filters { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-6); }
+  .filters[hidden] { display: none; }
+  .filter {
+    font: inherit; font-family: var(--font-mono); font-size: var(--fs-xs);
+    padding: 0.3rem 0.8rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+  }
+  .filter:hover { border-color: var(--accent); color: var(--text); }
+  .filter[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .grid { list-style: none; padding: 0; margin: var(--sp-8) 0 0; display: grid; gap: var(--sp-8); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  .grid li[hidden] { display: none; }
 </style>
