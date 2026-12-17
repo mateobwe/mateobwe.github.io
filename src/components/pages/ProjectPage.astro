@@ -19,7 +19,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     <header class="project__head">
       <p class="project__meta mono">
         <span aria-hidden="true">|</span>{project.id}<span aria-hidden="true">⟩</span>
-        {d.date && <> · <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, locale)}</time></>}
+        {d.date && <> · <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, locale, 'month')}</time></>}
       </p>
       <h1>{title}</h1>
       <p class="project__summary muted">{summary}</p>
