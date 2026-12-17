@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Ket from '../components/Ket.astro';
+import { useTranslations } from '../i18n';
+const t = useTranslations('en');
+const tf = useTranslations('fr');
+---
+<BaseLayout locale="en" title={t('404.title')} noindex>
+  <section class="section container nf">
+    <Ket label="404" as="h1" />
+    <p class="nf__lead">{t('404.text')}</p>
+    <p class="muted" lang="fr">{tf('404.text')}</p>
+    <p><a class="btn btn--solid" href="/">{t('404.home')}</a> <a class="btn" href="/fr/" lang="fr">{tf('404.home')}</a></p>
+  </section>
+</BaseLayout>
+<style>
+  .nf { min-height: 60vh; display: grid; align-content: center; justify-items: start; }
+  .nf__lead { font-size: var(--fs-lg); }
+</style>

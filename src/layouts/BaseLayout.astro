@@ -9,13 +9,26 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** Exclude the page from search engines (404…). */
+  noindex?: boolean;
 }
-const { locale, title, description, image = '/og.png' } = Astro.props;
+const { locale, title, description, image = '/og.png', noindex = false } = Astro.props;
 const t = useTranslations(locale);
 const pageTitle = title ? `${title} · Mateo Blyweert` : t('site.title');
 const pageDescription = description ?? t('site.description');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const basePath = stripLocale(Astro.url.pathname);
+const isDefaultOg = image === '/og.png';
+// Structured data: only facts given by Mateo.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Mateo Blyweert',
+  url: Astro.site?.href,
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Politecnico di Torino' },
+  alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'INSA Toulouse' }],
+  knowsAbout: ['Quantum engineering', 'Quantum computing', 'Cloud computing', 'DevOps', 'Full-stack development'],
+};
 ---
 <!doctype html>
 <html lang={locale} data-theme="dark">
@@ -24,11 +37,12 @@ const basePath = stripLocale(Astro.url.pathname);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    {PUBLISHED_LOCALES.map((l) => (
+    {!noindex && PUBLISHED_LOCALES.map((l) => (
       <link rel="alternate" hreflang={l} href={new URL(localizePath(basePath, l), Astro.site)} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={new URL(localizePath(basePath, DEFAULT_LOCALE), Astro.site)} />
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(localizePath(basePath, DEFAULT_LOCALE), Astro.site)} />}
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#070b14" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -37,8 +51,14 @@ const basePath = stripLocale(Astro.url.pathname);
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
-    <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_US'} />
+    {isDefaultOg && <meta property="og:image:width" content="1200" />}
+    {isDefaultOg && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={pageTitle} />
+    <meta property="og:site_name" content="Mateo Blyweert" />
+    <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <meta name="generator" content={Astro.generator} />
     <!-- Theme: dark by default, stored choice wins. Inline to avoid a flash. -->
     <script is:inline>

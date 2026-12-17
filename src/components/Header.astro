@@ -11,7 +11,7 @@ const current = stripLocale(Astro.url.pathname);
 ---
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand mono" href={home} aria-label="Mateo Blyweert — home">
+    <a class="brand mono" href={home} aria-label={t('nav.home')}>
       <span class="brand__ket" aria-hidden="true">|ψ⟩</span> mateo&nbsp;blyweert
     </a>
     <nav aria-label={t('nav.primary')}>
