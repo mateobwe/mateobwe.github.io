@@ -1,0 +1,16 @@
+# Private source material — never published
+_inbox/
+
+# Local helper script (machine-specific)
+reprise.bat
+
+# Build output & deps
+dist/
+.astro/
+node_modules/
+
+# Logs / env
+npm-debug.log*
+.env
+.env.*
+.DS_Store
