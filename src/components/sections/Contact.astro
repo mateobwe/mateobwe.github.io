@@ -6,7 +6,7 @@ interface Props { locale: PublishedLocale }
 const t = useTranslations(Astro.props.locale);
 const links = [
   contact.github && { label: t('contact.github'), href: contact.github, mono: contact.github.replace(/^https?:\/\//, '') },
-  contact.linkedin && { label: t('contact.linkedin'), href: contact.linkedin, mono: contact.linkedin.replace(/^https?:\/\/(www\.)?/, '') },
+  contact.linkedin && { label: t('contact.linkedin'), href: contact.linkedin, mono: decodeURI(contact.linkedin).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') },
   contact.email && { label: t('contact.email'), href: `mailto:${contact.email}`, mono: contact.email },
 ].filter((l): l is { label: string; href: string; mono: string } => Boolean(l));
 ---
@@ -14,7 +14,7 @@ const links = [
   <Ket label="contact" id="contact" />
   <ul class="contact" role="list">
     {links.map((l) => (
-      <li><a class="contact__link card" href={l.href}><span class="contact__label">{l.label}</span><span class="mono muted">{l.mono}</span></a></li>
+      <li><a class="contact__link card" href={l.href} rel="me noopener"><span class="contact__label">{l.label}</span><span class="mono muted">{l.mono}</span></a></li>
     ))}
   </ul>
 </section>}
