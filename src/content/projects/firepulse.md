@@ -37,8 +37,8 @@ detection engine. **I was responsible for the detection engine.**
 
 - A **FastAPI** service with a `/run-detection` endpoint (upload a GeoTIFF, get the result and,
   when there is a fire, an alert sent to the platform) and a **health check**.
-- **Scheduled generation of simulated alerts** with APScheduler, so the rest of the platform
-  can be exercised continuously.
+- **Scheduled simulated alerts** with APScheduler: at a fixed interval, the engine runs detection
+  on a random test image known to contain fire and sends the resulting alert to the platform.
 
 ## MLOps / DevOps
 
