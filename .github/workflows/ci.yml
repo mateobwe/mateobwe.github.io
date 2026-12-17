@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches-ignore: [main] # main is covered by deploy.yml
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Typecheck (astro check)
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Smoke test — key files exist
+        run: |
+          test -f dist/index.html
+          test -f dist/fr/index.html
+          test -f dist/bubblehunt/index.html
+          test -f dist/bubblehunt/js/code.js
+          test -f dist/bubblehunt/styles/styles.css
+          test -f dist/bubblehunt/images/image.png
