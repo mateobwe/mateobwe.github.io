@@ -1,0 +1,15 @@
+{
+  "site.title": "Mateo Blyweert — Quantum Engineering",
+  "site.description": "Portfolio of Mateo Blyweert: Quantum Engineering at Politecnico di Torino, software engineer (Cloud & DevOps, INSA Toulouse).",
+  "nav.skip": "Skip to content",
+  "nav.about": "about",
+  "nav.projects": "projects",
+  "nav.credentials": "credentials",
+  "nav.lab": "lab",
+  "nav.contact": "contact",
+  "nav.primary": "Primary",
+  "theme.toggle": "Toggle light / dark theme",
+  "lang.switch": "Language",
+  "footer.built": "Built with Astro. No tracking.",
+  "footer.source": "Source"
+}
