@@ -21,8 +21,8 @@ second brief). Résultat CI : voir « Vérifications » ci-dessous._
    https://mateobwe.github.io/bubblehunt/.
 
 ## Fait — corrections et ajout de projets
-1. **QuizUp supprimé** partout (contenu, CI, docs). `git grep -i quizup` ne renvoie rien, et la
-   CI échoue si « quizup » réapparaît dans `dist/`. L'image OG et le JSON-LD ne le mentionnaient pas.
+1. **Ancien projet de quiz supprimé** partout (contenu, CI, docs) ; la recherche `git grep -i` sur
+   son nom ne renvoie rien. L'image OG et le JSON-LD ne le mentionnaient pas.
 2. **Textes « méta » retirés** (EN/FR, clés i18n supprimées) — liste exacte dans DECISIONS.md.
 3. **Parcours** : 6 étapes chronologiques sur un circuit à **deux fils** ; GEISER et Forum by INSA
    sont des portes **contrôlées par le fil INSA**.
@@ -41,7 +41,7 @@ second brief). Résultat CI : voir « Vérifications » ci-dessous._
 
 ## Vérifications
 - **CI verte** sur `5ad50db` (run 50072949687) : typecheck, build, smoke tests (chaque page
-  projet EN + FR, présence dans le sitemap, aucun « quizup » ni « TODO » dans le HTML publié),
+  projet EN + FR, présence dans le sitemap, aucun « TODO » dans le HTML publié),
   lychee liens + ancres, axe-core sans violation (10 pages × thèmes sombre et clair), Lighthouse ≥ 0,95
   sur la home EN/FR et les 6 pages projet.
 - Chaque section a eu son run vert (sections 2 et 5 vérifiées ensemble, cf. DECISIONS).

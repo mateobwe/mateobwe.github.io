@@ -111,7 +111,7 @@ Choix faits en autonomie (nuit du 16→17 déc. 2026). Tout est réversible ; ri
   FirePulse contient une IP, le rapport PIR les noms et e-mails de l'équipe, le lien de présentation
   QuTOHack le nom d'un coéquipier : rien de cela n'est publié).
 
-### 1. QuizUp
+### 1. Ancien projet de quiz
 - Supprimé du contenu, de la CI (smoke test, axe, pa11y), du schéma (commentaire d'exemple) et des docs.
   L'image OG et le JSON-LD ne le citaient pas : rien à régénérer.
 
@@ -187,7 +187,7 @@ Choix faits en autonomie (nuit du 16→17 déc. 2026). Tout est réversible ; ri
   projets via une région `aria-live`, aucun effet sans JavaScript (le filtre reste caché, tout est visible).
 - CI : smoke test de chaque page projet EN + FR et de sa présence dans le sitemap ; axe sur toutes
   les pages projet (+ une FR) dans les deux thèmes ; Lighthouse sur la home EN/FR et les 6 pages
-  projet ; échec si « quizup » ou « TODO » apparaît dans le HTML publié.
+  projet ; échec si « TODO » apparaît dans le HTML publié.
 - Vérification de la CI : la limite de 60 requêtes/heure de l'API GitHub non authentifiée a été
   atteinte une fois ; j'ai ensuite relevé l'intervalle de sondage à 60 s.
 - Sections 2 et 5 ont été poussées ensemble : la section 2 seule masquait la section contact
