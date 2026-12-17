@@ -41,5 +41,6 @@
   "about.skills": "Compétences techniques",
   "projects.filter.label": "Filtrer les projets par thème",
   "projects.filter.all": "tous",
-  "projects.filter.count": "{n} projets affichés"
+  "projects.filter.count": "{n} projets affichés",
+  "projects.paper": "Article de recherche"
 }

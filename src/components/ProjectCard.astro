@@ -4,7 +4,7 @@
  * |1⟩ violet) drift apart, then collapse back on leave. Pure CSS; static under reduced motion.
  */
 import type { CollectionEntry } from 'astro:content';
-import { pick, localizePath, formatDate, useTranslations, type PublishedLocale } from '../i18n';
+import { pick, localizePath, formatDate, isoDate, useTranslations, type PublishedLocale } from '../i18n';
 
 interface Props { project: CollectionEntry<'projects'>; locale: PublishedLocale }
 const { project, locale } = Astro.props;
@@ -21,7 +21,7 @@ const titleId = `project-${project.id}`;
     <div class="pcard__body">
       {(d.date || d.featured) && (
         <p class="pcard__meta mono">
-          {d.date && <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, locale, 'month')}</time>}
+          {d.date && <time datetime={isoDate(d.date, d.datePrecision)}>{formatDate(d.date, locale, d.datePrecision)}</time>}
           {d.featured && <span class="pcard__featured">{t('projects.featured')}</span>}
         </p>
       )}

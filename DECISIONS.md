@@ -192,3 +192,13 @@ Choix faits en autonomie (nuit du 16→17 déc. 2026). Tout est réversible ; ri
   atteinte une fois ; j'ai ensuite relevé l'intervalle de sondage à 60 s.
 - Sections 2 et 5 ont été poussées ensemble : la section 2 seule masquait la section contact
   (liens encore vides), ce qui cassait l'ancre `#contact` vérifiée par lychee.
+
+## Mise à jour BubbleHunt et sources
+- **`datePrecision`** (`month` par défaut, ou `year`) : BubbleHunt n'a qu'une année (2022). Sans ce
+  champ, la carte aurait affiché « Jan 2022 », un mois inventé. Avec `year`, elle affiche « 2022 », et
+  l'attribut `datetime` suit la même précision (`2022`, ou `2026-01` pour un mois).
+- **`paper`** : un champ dédié plutôt qu'une entrée dans `links`, pour que la valeur vide soit valide et
+  n'affiche rien. Rempli, il s'ajoute à la liste des liens de la page détail avec le libellé
+  « Research paper » / « Article de recherche ». Le commentaire du front matter ne contient pas le
+  mot TODO (la CI vérifie le HTML publié, mais autant garder les sources propres) ; la tâche est suivie
+  dans PROGRESS.md.

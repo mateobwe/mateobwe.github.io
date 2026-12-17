@@ -23,6 +23,11 @@ export function useTranslations(locale: Locale) {
   return (key: UIKey): string => dictionaries[locale][key] ?? en[key];
 }
 
+/** Machine-readable value for <time datetime>, matching the displayed precision. */
+export function isoDate(date: Date, precision: 'month' | 'year'): string {
+  return date.toISOString().slice(0, precision === 'year' ? 4 : 7);
+}
+
 /** Prefix a site-relative path with the locale (no prefix for the default locale). */
 export function localizePath(path: string, locale: Locale): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
@@ -46,10 +51,12 @@ export function pick<T extends { i18n?: Partial<Record<Locale, { title?: string;
 }
 
 /** Locale-aware date, e.g. "15 March 2026" / "15 mars 2026". Dates from content are UTC midnight. */
-export function formatDate(date: Date, locale: Locale, style: 'long' | 'month' = 'long'): string {
+export function formatDate(date: Date, locale: Locale, style: 'long' | 'month' | 'year' = 'long'): string {
   const opts: Intl.DateTimeFormatOptions =
     style === 'long'
       ? { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }
-      : { year: 'numeric', month: 'short', timeZone: 'UTC' };
+      : style === 'month'
+        ? { year: 'numeric', month: 'short', timeZone: 'UTC' }
+        : { year: 'numeric', timeZone: 'UTC' };
   return new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, opts).format(date);
 }

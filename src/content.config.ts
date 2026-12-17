@@ -23,9 +23,13 @@ const projects = defineCollection({
     summary: z.string(),
     /** Optional on purpose: never invent a date. Missing dates render as "—". */
     date: z.coerce.date().optional(),
+    /** How much of `date` is known: 'year' shows "2022", 'month' shows "Jan 2026". */
+    datePrecision: z.enum(['month', 'year']).default('month'),
     tags: z.array(z.string()).default([]),
     stack: z.array(z.string()).default([]),
     links: z.array(link).default([]),
+    /** Research paper / report: absolute URL or file under /public. Empty = nothing shown. */
+    paper: z.string().default(''),
     /** Path under /public, e.g. /projects/my-project.png */
     cover: z.string().optional(),
     /** Alt text for the cover on the detail page (cards use it as decoration). */

@@ -7,6 +7,9 @@ stack: [Python, Piper, Vosk, pygame, NetworkX]
 links:
   - label: Code
     href: https://github.com/YacineSteeve/insa-4a-pir
+# Research paper: absolute URL, or a PDF placed in public/projects/ (e.g. /projects/pir-paper.pdf).
+# Empty = no link shown.
+paper: ''
 cover: /projects/pir-tts-benchmark.png
 coverAlt: 'Bar chart of average processing time per sentence: xTTS on CPU 15.26 s, on 4× NVIDIA P400 8.13 s, on Colab T4 2.08 s and 2.33 s, Piper on CPU 0.74 s; a line shows the real-time factor.'
 featured: true

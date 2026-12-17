@@ -41,5 +41,6 @@
   "about.skills": "Technical skills",
   "projects.filter.label": "Filter projects by topic",
   "projects.filter.all": "all",
-  "projects.filter.count": "{n} projects shown"
+  "projects.filter.count": "{n} projects shown",
+  "projects.paper": "Research paper"
 }

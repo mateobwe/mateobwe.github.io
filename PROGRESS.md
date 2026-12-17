@@ -39,6 +39,11 @@ second brief). Résultat CI : voir « Vérifications » ci-dessous._
     tag** accessible ; toutes les pages projet (EN + 1 FR) dans axe, pa11y et Lighthouse ; présence
     de chaque page dans le sitemap vérifiée en CI ; la CI échoue si un `TODO` apparaît dans une page publiée.
 
+## Mise à jour (BubbleHunt, sources)
+- BubbleHunt : date 2022, affichée à l'année (« 2022 ») grâce au nouveau champ `datePrecision: year` ;
+  mention « 2nd year, INSA Toulouse » (EN, résumé + texte) et « 2e année, INSA Toulouse » (résumé FR).
+- Nouveau champ optionnel `paper` dans le schéma des projets, prêt pour l'article du PIR.
+
 ## Vérifications
 - **CI verte** sur `5ad50db` (run 50072949687) : typecheck, build, smoke tests (chaque page
   projet EN + FR, présence dans le sitemap, aucun « TODO » dans le HTML publié),
@@ -47,12 +52,19 @@ second brief). Résultat CI : voir « Vérifications » ci-dessous._
 - Chaque section a eu son run vert (sections 2 et 5 vérifiées ensemble, cf. DECISIONS).
 
 ## TODO(mateo) — restants (aucun n'est visible sur le site)
-- [ ] **BubbleHunt** : date de création, si tu veux qu'elle s'affiche → `src/content/projects/bubblehunt.md`.
 - [ ] **SDCI** : date du projet (non trouvée dans le README ; je n'ai pas utilisé les dates de commit)
       → `src/content/projects/sdci-kubernetes-controller.md`.
 - [ ] **Certificat QuTOHack** : déposer le fichier dans `public/credentials/`, puis dans
       `qutohack-2026-participation.md` : `status: obtained`, `issuedOn`, `file`, `image`.
-- [ ] **Repo Spotify privé** : s'il devient public, ajouter le lien dans `spotify-data-analysis.md`.
+- [ ] Passer le repo https://github.com/mateobwe/insa-5a-aevd-spotify en public, puis ajouter
+      son lien dans `src/content/projects/spotify-data-analysis.md` (liste `links:`, par exemple
+      `- label: Code` / `href: https://github.com/mateobwe/insa-5a-aevd-spotify`).
+- [ ] Ajouter l'article de recherche du PIR comme source sur la page Sound Quest. Avant de publier le
+      PDF, retirer les adresses e-mail des auteurs ; sinon, mettre un lien vers une version hébergée
+      ailleurs. **Fichier à remplir : `src/content/projects/pir-voice-game.md`, champ `paper:`**
+      (vide aujourd'hui = rien d'affiché). Valeur : une URL absolue, ou un PDF déposé dans
+      `public/projects/` (par exemple `paper: /projects/pir-paper.pdf`). Le lien apparaît alors sous
+      « Links » avec le libellé « Research paper » / « Article de recherche ».
 - [ ] **Japonais** : `src/i18n/ja.json` + `ja` dans `astro.config.mjs` et `PUBLISHED_LOCALES`
       (+ `src/pages/ja/…` sur le modèle de `src/pages/fr/`).
 
