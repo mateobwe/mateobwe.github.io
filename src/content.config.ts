@@ -28,6 +28,8 @@ const projects = defineCollection({
     links: z.array(link).default([]),
     /** Path under /public, e.g. /projects/my-project.png */
     cover: z.string().optional(),
+    /** Alt text for the cover on the detail page (cards use it as decoration). */
+    coverAlt: z.string().optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     /** Lower = shown first. */

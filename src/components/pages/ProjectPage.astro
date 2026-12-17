@@ -25,7 +25,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       <p class="project__summary muted">{summary}</p>
       {d.tags.length > 0 && <ul class="project__tags" role="list">{d.tags.map((tag) => <li class="tag">{tag}</li>)}</ul>}
     </header>
-    {d.cover && <img class="project__cover card" src={d.cover} alt="" width="450" height="400" />}
+    {d.cover && <img class="project__cover card" src={d.cover} alt={d.coverAlt ?? ''} />}
     <div class="project__grid">
       <div class="prose project__content" lang="en">
         <Content />
@@ -65,7 +65,8 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
   .project__meta { color: var(--accent); font-size: var(--fs-sm); }
   .project__summary { font-size: var(--fs-lg); max-width: 60ch; }
   .project__tags, .project__stack { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-  .project__cover { width: 100%; max-height: 24rem; object-fit: cover; margin-bottom: var(--sp-8); }
+  /* full figure, never cropped; the box is reserved up-front (no layout shift) */
+  .project__cover { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--surface-2); margin-bottom: var(--sp-8); }
   .project__grid { display: grid; grid-template-columns: 1fr minmax(14rem, 18rem); gap: var(--sp-12); align-items: start; }
   .project__side { padding: var(--sp-6); display: grid; gap: var(--sp-3); }
   .project__side h2 { font-size: var(--fs-sm); color: var(--accent); margin: 0; font-weight: 500; }
