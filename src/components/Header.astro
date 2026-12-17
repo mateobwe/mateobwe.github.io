@@ -1,0 +1,61 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { useTranslations, localizePath, stripLocale, PUBLISHED_LOCALES, LOCALE_LABELS, type PublishedLocale } from '../i18n';
+
+interface Props { locale: PublishedLocale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const home = localizePath('/', locale);
+const sections = ['about', 'projects', 'credentials', 'lab', 'contact'] as const;
+const current = stripLocale(Astro.url.pathname);
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand mono" href={home} aria-label="Mateo Blyweert — home">
+      <span class="brand__ket" aria-hidden="true">|ψ⟩</span> mateo&nbsp;blyweert
+    </a>
+    <nav aria-label={t('nav.primary')}>
+      <ul class="nav-list">
+        {sections.map((s) => (
+          <li><a class="mono" href={`${home}#${s}`}><span aria-hidden="true">|</span>{t(`nav.${s}`)}<span aria-hidden="true">⟩</span></a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="site-header__tools">
+      <ul class="lang-list" aria-label={t('lang.switch')}>
+        {PUBLISHED_LOCALES.map((l) => (
+          <li>
+            <a class="mono" href={localizePath(current, l)} hreflang={l} lang={l}
+               aria-current={l === locale ? 'true' : undefined} title={LOCALE_LABELS[l]}>{l.toUpperCase()}</a>
+          </li>
+        ))}
+      </ul>
+      <ThemeToggle label={t('theme.toggle')} />
+    </div>
+  </div>
+</header>
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .site-header__inner {
+    display: flex; align-items: center; gap: var(--sp-6);
+    min-height: 4rem; flex-wrap: wrap;
+  }
+  .brand { color: var(--text); text-decoration: none; font-weight: 600; white-space: nowrap; }
+  .brand__ket { color: var(--accent); text-shadow: var(--glow); }
+  nav { margin-inline-start: auto; }
+  .nav-list, .lang-list { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--sp-4); flex-wrap: wrap; }
+  .nav-list a, .lang-list a { color: var(--text-muted); text-decoration: none; font-size: var(--fs-sm); padding: var(--sp-1) 0; }
+  .nav-list a:hover, .lang-list a:hover { color: var(--accent); }
+  .lang-list { gap: var(--sp-2); }
+  .lang-list a[aria-current='true'] { color: var(--accent); text-decoration: underline; }
+  .site-header__tools { display: flex; align-items: center; gap: var(--sp-4); }
+  @media (max-width: 52rem) {
+    nav { order: 3; width: 100%; margin: 0; padding-bottom: var(--sp-2); overflow-x: auto; }
+    .site-header__tools { margin-inline-start: auto; }
+  }
+</style>

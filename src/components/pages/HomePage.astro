@@ -1,0 +1,35 @@
+---
+/**
+ * Home page body, shared by every locale (src/pages/index.astro, src/pages/fr/index.astro).
+ * PHASE 1 placeholder: proves layout + collections; Phase 2 replaces with the real sections.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Ket from '../Ket.astro';
+import { getProjects, getCredentials } from '../../lib/content';
+import { pick, type PublishedLocale } from '../../i18n';
+
+interface Props { locale: PublishedLocale }
+const { locale } = Astro.props;
+const projects = await getProjects();
+const credentials = await getCredentials();
+---
+<BaseLayout locale={locale}>
+  <section class="section container">
+    <h1>Mateo Blyweert</h1>
+    <p class="muted mono">Quantum Engineering · Politecnico di Torino</p>
+  </section>
+  <section class="section container" aria-labelledby="about"><Ket label="about" id="about" /></section>
+  <section class="section container" aria-labelledby="projects">
+    <Ket label="projects" id="projects" />
+    <ul>{projects.map((p) => <li>{p.data.title} — {pick(p.data, 'summary', locale, p.data.summary)}</li>)}</ul>
+  </section>
+  <section class="section container" aria-labelledby="credentials">
+    <Ket label="credentials" id="credentials" />
+    <ul>{credentials.map((c) => <li>{pick(c.data, 'title', locale, c.data.title)} — {c.data.issuer} ({c.data.status})</li>)}</ul>
+  </section>
+  <section class="section container" aria-labelledby="lab">
+    <Ket label="lab" id="lab" />
+    <a class="btn" href="/bubblehunt/">BubbleHunt</a>
+  </section>
+  <section class="section container" aria-labelledby="contact"><Ket label="contact" id="contact" /></section>
+</BaseLayout>
