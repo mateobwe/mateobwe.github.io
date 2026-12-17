@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs><radialGradient id="bg" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#10233a"/><stop offset="1" stop-color="#070b14"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#5ee6ff" stroke-opacity=".06"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5ee6ff"/></marker></defs>
+<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#grid)"/>
+<circle cx="800" cy="450" r="300" fill="none" stroke="#5ee6ff" stroke-opacity=".18" stroke-width="2" stroke-dasharray="6 10"/>
+<path d="M872.6 158.9A300 300 0 0 1 1091.1 377.4" fill="none" stroke="#5ee6ff" stroke-width="4" marker-end="url(#ar)" opacity=".85"/>
+<path d="M1091.1 522.6A300 300 0 0 1 872.6 741.1" fill="none" stroke="#5ee6ff" stroke-width="4" marker-end="url(#ar)" opacity=".85"/>
+<path d="M727.4 741.1A300 300 0 0 1 508.9 522.6" fill="none" stroke="#5ee6ff" stroke-width="4" marker-end="url(#ar)" opacity=".85"/>
+<path d="M508.9 377.4A300 300 0 0 1 727.4 158.9" fill="none" stroke="#5ee6ff" stroke-width="4" marker-end="url(#ar)" opacity=".85"/>
+<line x1="800" y1="450" x2="800.0" y2="150.0" stroke="#b69cff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="800" y1="450" x2="1100.0" y2="450.0" stroke="#b69cff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="800" y1="450" x2="800.0" y2="750.0" stroke="#b69cff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="800" y1="450" x2="500.0" y2="450.0" stroke="#b69cff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 6"/>
+<circle cx="800" cy="450" r="78" fill="#0f172a" stroke="#b69cff" stroke-width="3"/><text x="800" y="468" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="52" fill="#b69cff">K</text>
+<circle cx="800.0" cy="150.0" r="62" fill="#0f172a" stroke="#5ee6ff" stroke-width="3"/>
+<text x="800.0" y="166.0" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="46" fill="#5ee6ff">M</text>
+<circle cx="1100.0" cy="450.0" r="62" fill="#0f172a" stroke="#5ee6ff" stroke-width="3"/>
+<text x="1100.0" y="466.0" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="46" fill="#5ee6ff">A</text>
+<circle cx="800.0" cy="750.0" r="62" fill="#0f172a" stroke="#5ee6ff" stroke-width="3"/>
+<text x="800.0" y="766.0" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="46" fill="#5ee6ff">P</text>
+<circle cx="500.0" cy="450.0" r="62" fill="#0f172a" stroke="#5ee6ff" stroke-width="3"/>
+<text x="500.0" y="466.0" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="46" fill="#5ee6ff">E</text>
+<text x="80" y="820" font-family="Consolas,Menlo,monospace" font-size="34" fill="#9fb0cc">|p99⟩ → trend → scale → limits</text>
+</svg>

@@ -19,10 +19,12 @@ const titleId = `project-${project.id}`;
       <img class="pcard__cover" src={d.cover} alt="" width="450" height="400" loading="lazy" decoding="async" />
     )}
     <div class="pcard__body">
-      <p class="pcard__meta mono">
-        {d.date ? <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, locale, 'month')}</time> : <span>—</span>}
-        {d.featured && <span class="pcard__featured">{t('projects.featured')}</span>}
-      </p>
+      {(d.date || d.featured) && (
+        <p class="pcard__meta mono">
+          {d.date && <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, locale, 'month')}</time>}
+          {d.featured && <span class="pcard__featured">{t('projects.featured')}</span>}
+        </p>
+      )}
       <h3 id={titleId}><a class="pcard__link" href={href}>{pick(d, 'title', locale, d.title)}</a></h3>
       <p class="pcard__summary muted">{pick(d, 'summary', locale, d.summary)}</p>
       {d.tags.length > 0 && (
