@@ -17,8 +17,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -50,5 +50,14 @@ jobs:
             --index-files index.html
             --exclude-path dist/bubblehunt
             'dist/**/*.html'
+          output: lychee-report.md
+          format: markdown
           fail: true
           jobSummary: false
+      - name: Surface broken links as annotations
+        if: failure()
+        run: |
+          test -f lychee-report.md || exit 0
+          grep -E '^\* |\[ERROR\]|\[404\]|Cannot find' lychee-report.md | head -40 | while IFS= read -r line; do
+            echo "::error title=lychee::${line}"
+          done
