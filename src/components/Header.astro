@@ -2,12 +2,12 @@
 import ThemeToggle from './ThemeToggle.astro';
 import { useTranslations, localizePath, stripLocale, PUBLISHED_LOCALES, LOCALE_LABELS, type PublishedLocale } from '../i18n';
 
-interface Props { locale: PublishedLocale }
-const { locale } = Astro.props;
+interface Props { locale: PublishedLocale; alternatePath?: string }
+const { locale, alternatePath } = Astro.props;
 const t = useTranslations(locale);
 const home = localizePath('/', locale);
 const sections = ['about', 'projects', 'credentials', 'lab', 'contact'] as const;
-const current = stripLocale(Astro.url.pathname);
+const current = alternatePath ?? stripLocale(Astro.url.pathname);
 ---
 <header class="site-header">
   <div class="container site-header__inner">

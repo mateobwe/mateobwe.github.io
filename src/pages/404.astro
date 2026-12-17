@@ -5,7 +5,7 @@ import { useTranslations } from '../i18n';
 const t = useTranslations('en');
 const tf = useTranslations('fr');
 ---
-<BaseLayout locale="en" title={t('404.title')} noindex>
+<BaseLayout locale="en" title={t('404.title')} noindex alternatePath="/">
   <section class="section container nf">
     <Ket label="404" as="h1" />
     <p class="nf__lead">{t('404.text')}</p>
