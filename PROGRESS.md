@@ -1,6 +1,6 @@
 # PROGRESS — portfolio v2 (branche `portfolio-v2`)
 
-_Dernière mise à jour : PHASE 2 en cours, 17/12/2026 (Europe/Paris). **CI verte** sur `3fd8f2c` (typecheck + build + smoke test)._
+_Dernière mise à jour : PHASE 2 en cours, 17/12/2026 (Europe/Paris). **CI verte** sur `01c686e` (typecheck + build + smoke test + liens/ancres)._
 
 
 ## ⚠️ À lire d'abord
@@ -39,15 +39,19 @@ _Dernière mise à jour : PHASE 2 en cours, 17/12/2026 (Europe/Paris). **CI vert
        → Fait : `BlochSphere.astro` + `lib/bloch.ts` (projection testée : erreur aller-retour ~1e-14),
        `Circuit.astro` + `data/journey.ts`, `ProjectCard.astro`, `sections/*`, `pages/ProjectPage.astro`.
        Non vérifié visuellement (pas de build local) : à relire dans le navigateur au matin.
-6. [ ] i18n : déplacer tous les textes de sections dans en/fr.json ; SEO : image OG `public/og.png`
+6. [x] i18n : déplacer tous les textes de sections dans en/fr.json ; SEO : image OG `public/og.png`
        (référencée par `BaseLayout` mais **pas encore créée**), robots.txt, vérifier sitemap.
-7. [ ] `deploy.yml` (push `main` → build → `actions/upload-pages-artifact` → `actions/deploy-pages`) ;
+       → Fait : `public/og.png` (source `docs/og/og.html`), `robots.txt`, `404.astro` (noindex),
+       JSON-LD `Person`, `og:*`, sitemap (404 exclue, `/bubblehunt/` ajoutée).
+7. [x] `deploy.yml` (push `main` → build → `actions/upload-pages-artifact` → `actions/deploy-pages`) ;
        ajouter vérification des liens (lychee sur `dist/`) au CI.
+       → Fait. lychee en mode hors-ligne (liens internes + ancres) ; a trouvé et fait corriger
+       les liens de langue de la page 404.
 8. [ ] Tests en CI : pa11y-ci ou axe sur `dist/` servi, Lighthouse CI (lhci) avec seuils 0.95.
 9. [ ] Récap final ici : TODO(mateo), comment merger, activer Pages (Settings → Pages → Source : GitHub Actions).
 
 ## Prochaine étape exacte
-Point 6 : image OG `public/og.png`, robots.txt, page 404, JSON-LD, dernières chaînes en dur → i18n.
+Point 8 : Lighthouse CI + pa11y (axe) dans un job `quality`, résultats remontés en annotations.
 
 ## TODO(mateo) — infos à fournir
 - [ ] Liens GitHub, LinkedIn, e-mail (section contact + footer).
