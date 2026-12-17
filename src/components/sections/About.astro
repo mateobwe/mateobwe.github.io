@@ -1,0 +1,43 @@
+---
+import Ket from '../Ket.astro';
+import Circuit from '../Circuit.astro';
+import { languages, skills } from '../../data/profile';
+import { useTranslations, type PublishedLocale } from '../../i18n';
+interface Props { locale: PublishedLocale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<section class="section container" aria-labelledby="about">
+  <Ket label="about" id="about" />
+  <div class="about">
+    <div class="prose">
+      <p>{t('about.p1')}</p>
+      <p>{t('about.p2')}</p>
+    </div>
+    <div class="card about__side">
+      <h3 class="about__title mono">{t('about.languages')}</h3>
+      <dl class="about__langs">
+        {languages.map((l) => (
+          <div><dt>{l[locale]}</dt><dd class="muted mono">{l.level[locale]}</dd></div>
+        ))}
+      </dl>
+      <h3 class="about__title mono">{t('about.skills')}</h3>
+      <ul class="about__skills" role="list">
+        {skills.map((s) => <li class="tag">{s}</li>)}
+      </ul>
+    </div>
+  </div>
+  <Circuit locale={locale} />
+</section>
+<style>
+  .about { display: grid; grid-template-columns: 1fr minmax(16rem, 24rem); gap: var(--sp-8); align-items: start; }
+  .about__side { padding: var(--sp-6); display: grid; gap: var(--sp-3); }
+  .about__title { color: var(--accent); font-size: var(--fs-sm); font-weight: 500; margin: 0; }
+  .about__title:not(:first-child) { margin-top: var(--sp-3); }
+  .about__langs { margin: 0; display: grid; gap: var(--sp-2); }
+  .about__langs div { display: flex; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; }
+  .about__langs dt { font-weight: 600; }
+  .about__langs dd { margin: 0; font-size: var(--fs-sm); }
+  .about__skills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 52rem) { .about { grid-template-columns: 1fr; } }
+</style>

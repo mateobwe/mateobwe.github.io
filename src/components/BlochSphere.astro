@@ -1,0 +1,169 @@
+---
+/**
+ * Animated Bloch sphere (hero). Static SVG rendered at build time; a tiny script moves the
+ * state vector toward the pointer. Idle precession is disabled under prefers-reduced-motion.
+ */
+import { VIEW, project, circlePaths, fromAngles, formatState } from '../lib/bloch';
+
+interface Props { label: string }
+const { label } = Astro.props;
+
+const s = VIEW.size;
+const equator = circlePaths((t) => ({ x: Math.cos(t), y: Math.sin(t), z: 0 }));
+const meridianXZ = circlePaths((t) => ({ x: Math.sin(t), y: 0, z: Math.cos(t) }));
+const meridianYZ = circlePaths((t) => ({ x: 0, y: Math.sin(t), z: Math.cos(t) }));
+const o = project({ x: 0, y: 0, z: 0 });
+const axes = [
+  { p: project({ x: 0, y: 0, z: 1.18 }), n: project({ x: 0, y: 0, z: -1.18 }), lp: '|0⟩', ln: '|1⟩' },
+  { p: project({ x: 1.18, y: 0, z: 0 }), n: project({ x: -1.18, y: 0, z: 0 }), lp: 'x', ln: '' },
+  { p: project({ x: 0, y: 1.18, z: 0 }), n: project({ x: 0, y: -1.18, z: 0 }), lp: 'y', ln: '' },
+];
+const theta0 = 1.05;
+const phi0 = 0.9;
+const tip = project(fromAngles(theta0, phi0));
+const st = formatState(theta0, phi0);
+---
+<figure class="bloch" data-bloch data-theta={theta0} data-phi={phi0}>
+  <svg viewBox={`0 0 ${s} ${s}`} width={s} height={s} role="img" aria-label={label}>
+    <defs>
+      <radialGradient id="bloch-shade" cx="38%" cy="32%" r="75%">
+        <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.16" />
+        <stop offset="70%" stop-color="var(--accent)" stop-opacity="0.03" />
+        <stop offset="100%" stop-color="var(--accent-2)" stop-opacity="0.10" />
+      </radialGradient>
+    </defs>
+    <circle cx={s / 2} cy={s / 2} r={VIEW.radius} fill="url(#bloch-shade)" class="bloch__outline" />
+    <g class="bloch__back">
+      <path d={equator.back} /><path d={meridianXZ.back} /><path d={meridianYZ.back} />
+    </g>
+    <g class="bloch__axes">
+      {axes.map((a) => <line x1={a.n.sx} y1={a.n.sy} x2={a.p.sx} y2={a.p.sy} />)}
+    </g>
+    <g class="bloch__front">
+      <path d={equator.front} /><path d={meridianXZ.front} /><path d={meridianYZ.front} />
+    </g>
+    <g class="bloch__labels" aria-hidden="true">
+      {axes.map((a) => (
+        <>
+          {a.lp && <text x={a.p.sx} y={a.p.sy - 6} text-anchor="middle">{a.lp}</text>}
+          {a.ln && <text x={a.n.sx} y={a.n.sy + 16} text-anchor="middle">{a.ln}</text>}
+        </>
+      ))}
+    </g>
+    <line class="bloch__proj" data-proj x1={o.sx} y1={o.sy} x2={tip.sx} y2={tip.sy} />
+    <line class="bloch__vec" data-vec x1={o.sx} y1={o.sy} x2={tip.sx} y2={tip.sy} />
+    <circle class="bloch__tip" data-tip cx={tip.sx} cy={tip.sy} r="6" />
+    <circle class="bloch__origin" cx={o.sx} cy={o.sy} r="2.5" />
+  </svg>
+  <figcaption class="bloch__state mono" aria-hidden="true">
+    |ψ⟩ = <span data-a>{st.a}</span>|0⟩ + e<sup>i<span data-phase>{st.phase}</span></sup><span data-b>{st.b}</span>|1⟩
+  </figcaption>
+</figure>
+
+<script>
+  import { VIEW, project, unproject, fromAngles, toAngles, formatState, type Vec3 } from '../lib/bloch';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-bloch]')) {
+    const svg = fig.querySelector('svg')!;
+    const vec = fig.querySelector<SVGLineElement>('[data-vec]')!;
+    const proj = fig.querySelector<SVGLineElement>('[data-proj]')!;
+    const tip = fig.querySelector<SVGCircleElement>('[data-tip]')!;
+    const elA = fig.querySelector('[data-a]')!;
+    const elB = fig.querySelector('[data-b]')!;
+    const elP = fig.querySelector('[data-phase]')!;
+    const host = fig.closest<HTMLElement>('[data-bloch-host]') ?? fig;
+
+    let cur: Vec3 = fromAngles(Number(fig.dataset.theta), Number(fig.dataset.phi));
+    let target: Vec3 | null = null;
+    let idlePhi = Number(fig.dataset.phi);
+    let visible = true;
+    let raf = 0;
+
+    const draw = (v: Vec3) => {
+      const o = project({ x: 0, y: 0, z: 0 });
+      const p = project(v);
+      const g = project({ x: v.x, y: v.y, z: 0 });
+      vec.setAttribute('x2', p.sx.toFixed(2));
+      vec.setAttribute('y2', p.sy.toFixed(2));
+      proj.setAttribute('x1', g.sx.toFixed(2));
+      proj.setAttribute('y1', g.sy.toFixed(2));
+      proj.setAttribute('x2', p.sx.toFixed(2));
+      proj.setAttribute('y2', p.sy.toFixed(2));
+      vec.setAttribute('x1', o.sx.toFixed(2));
+      vec.setAttribute('y1', o.sy.toFixed(2));
+      tip.setAttribute('cx', p.sx.toFixed(2));
+      tip.setAttribute('cy', p.sy.toFixed(2));
+      tip.style.opacity = p.depth < 0 ? '0.55' : '1';
+      const { theta, phi } = toAngles(v);
+      const s = formatState(theta, phi);
+      elA.textContent = s.a;
+      elB.textContent = s.b;
+      elP.textContent = s.phase;
+    };
+
+    const tick = () => {
+      raf = 0;
+      if (!visible || document.hidden) return;
+      let goal = target;
+      if (!goal) {
+        if (reduce.matches) return; // no idle motion
+        idlePhi += 0.006;
+        goal = fromAngles(1.05, idlePhi);
+      }
+      if (reduce.matches) {
+        cur = goal;
+      } else {
+        const k = target ? 0.14 : 1;
+        const nx = cur.x + (goal.x - cur.x) * k;
+        const ny = cur.y + (goal.y - cur.y) * k;
+        const nz = cur.z + (goal.z - cur.z) * k;
+        const n = Math.hypot(nx, ny, nz) || 1;
+        cur = { x: nx / n, y: ny / n, z: nz / n };
+      }
+      draw(cur);
+      const settling = target !== null && Math.hypot(cur.x - target.x, cur.y - target.y, cur.z - target.z) > 1e-3;
+      if (settling || (target === null && !reduce.matches)) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+
+    host.addEventListener('pointermove', (ev) => {
+      const r = svg.getBoundingClientRect();
+      const scale = VIEW.size / r.width;
+      target = unproject((ev.clientX - r.left) * scale, (ev.clientY - r.top) * scale);
+      kick();
+    });
+    host.addEventListener('pointerleave', () => {
+      target = null;
+      idlePhi = toAngles(cur).phi;
+      kick();
+    });
+    new IntersectionObserver((entries) => {
+      visible = entries.some((e) => e.isIntersecting);
+      if (visible) kick();
+    }).observe(fig);
+    document.addEventListener('visibilitychange', kick);
+    reduce.addEventListener('change', kick);
+    kick();
+  }
+</script>
+
+<style>
+  .bloch { margin: 0; display: grid; justify-items: center; gap: var(--sp-3); }
+  .bloch svg { width: min(100%, 320px); height: auto; overflow: visible; touch-action: pan-y; }
+  .bloch__outline { stroke: var(--accent); stroke-opacity: 0.55; stroke-width: 1.2; }
+  .bloch__back path { fill: none; stroke: var(--text-muted); stroke-opacity: 0.35; stroke-width: 1; stroke-dasharray: 3 4; }
+  .bloch__front path { fill: none; stroke: var(--accent); stroke-opacity: 0.45; stroke-width: 1; }
+  .bloch__axes line { stroke: var(--text-muted); stroke-opacity: 0.5; stroke-width: 0.8; }
+  .bloch__labels text { fill: var(--text-muted); font-family: var(--font-mono); font-size: 13px; }
+  .bloch__vec { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; filter: drop-shadow(0 0 4px var(--accent)); }
+  .bloch__proj { stroke: var(--accent-2); stroke-width: 1; stroke-dasharray: 2 3; }
+  .bloch__tip { fill: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); }
+  .bloch__origin { fill: var(--text-muted); }
+  .bloch__state { font-size: var(--fs-sm); color: var(--text-muted); white-space: nowrap; }
+  .bloch__state span { color: var(--accent); }
+  .bloch__state sup { font-size: 0.7em; }
+</style>

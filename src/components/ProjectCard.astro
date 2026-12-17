@@ -1,0 +1,71 @@
+---
+/**
+ * Project card with a "superposition" hover: two ghost copies of the card outline (|0⟩ cyan,
+ * |1⟩ violet) drift apart, then collapse back on leave. Pure CSS; static under reduced motion.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { pick, localizePath, formatDate, isoDate, useTranslations, type PublishedLocale } from '../i18n';
+
+interface Props { project: CollectionEntry<'projects'>; locale: PublishedLocale }
+const { project, locale } = Astro.props;
+const t = useTranslations(locale);
+const d = project.data;
+const href = localizePath(`/projects/${project.id}/`, locale);
+const titleId = `project-${project.id}`;
+---
+<article class="pcard" aria-labelledby={titleId}>
+  <div class="pcard__inner card">
+    {d.cover && (
+      <img class="pcard__cover" src={d.cover} alt="" width="450" height="400" loading="lazy" decoding="async" />
+    )}
+    <div class="pcard__body">
+      {(d.date || d.featured) && (
+        <p class="pcard__meta mono">
+          {d.date && <time datetime={isoDate(d.date, d.datePrecision)}>{formatDate(d.date, locale, d.datePrecision)}</time>}
+          {d.featured && <span class="pcard__featured">{t('projects.featured')}</span>}
+        </p>
+      )}
+      <h3 id={titleId}><a class="pcard__link" href={href}>{pick(d, 'title', locale, d.title)}</a></h3>
+      <p class="pcard__summary muted">{pick(d, 'summary', locale, d.summary)}</p>
+      {d.tags.length > 0 && (
+        <ul class="pcard__tags">
+          {d.tags.map((tag) => <li class="tag">{tag}</li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+</article>
+<style>
+  .pcard { position: relative; isolation: isolate; height: 100%; }
+  .pcard::before, .pcard::after {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    border-radius: var(--radius-md); border: 1px solid var(--accent);
+    opacity: 0; transition: transform var(--dur-med) var(--ease), opacity var(--dur-med) var(--ease);
+    pointer-events: none;
+  }
+  .pcard::after { border-color: var(--accent-2); }
+  .pcard:hover::before, .pcard:focus-within::before { opacity: 0.7; transform: translate(-6px, -5px); }
+  .pcard:hover::after, .pcard:focus-within::after { opacity: 0.7; transform: translate(6px, 5px); }
+  .pcard__inner {
+    height: 100%; display: flex; flex-direction: column; overflow: hidden;
+    transition: border-color var(--dur-med) var(--ease), transform var(--dur-med) var(--ease);
+  }
+  .pcard:hover .pcard__inner, .pcard:focus-within .pcard__inner { border-color: var(--accent); }
+  .pcard__cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+  .pcard__body { padding: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-2); flex: 1; }
+  .pcard__body p, .pcard__body h3 { margin: 0; }
+  .pcard__meta { font-size: var(--fs-xs); color: var(--text-muted); display: flex; gap: var(--sp-3); }
+  .pcard__featured { color: var(--accent); }
+  .pcard__featured::before { content: '★ '; }
+  .pcard__link { color: var(--text); text-decoration: none; }
+  /* whole card clickable, keeping one link in the a11y tree */
+  .pcard__link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-md); }
+  .pcard__link:focus-visible { outline: none; }
+  .pcard:has(.pcard__link:focus-visible) .pcard__inner { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .pcard__summary { font-size: var(--fs-sm); }
+  .pcard__tags { list-style: none; padding: 0; margin: auto 0 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); padding-top: var(--sp-3); }
+  @media (prefers-reduced-motion: reduce) {
+    .pcard:hover::before, .pcard:focus-within::before,
+    .pcard:hover::after, .pcard:focus-within::after { transform: none; opacity: 0; }
+  }
+</style>

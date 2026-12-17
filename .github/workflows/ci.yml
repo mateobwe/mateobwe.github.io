@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches-ignore: [main] # main is covered by deploy.yml
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Typecheck (astro check)
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Smoke test — key files exist
+        run: |
+          test -f dist/index.html
+          test -f dist/fr/index.html
+          for p in qutohack-2026 firepulse pir-voice-game sdci-kubernetes-controller spotify-data-analysis bubblehunt; do
+            test -f "dist/projects/$p/index.html"
+            test -f "dist/fr/projects/$p/index.html"
+            grep -q "/projects/$p/" dist/sitemap-0.xml
+          done
+          ! grep -rq 'TODO' dist --include='*.html'  # no placeholder may reach visitors
+          test -f dist/404.html
+          test -f dist/sitemap-index.xml
+          test -f dist/robots.txt
+          test -f dist/og.png
+          test -f dist/bubblehunt/index.html
+          test -f dist/bubblehunt/js/code.js
+          test -f dist/bubblehunt/styles/styles.css
+          test -f dist/bubblehunt/images/image.png
+      - name: Check internal links and anchors (offline)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline --no-progress --include-fragments
+            --root-dir ${{ github.workspace }}/dist
+            --index-files index.html
+            --exclude-path dist/bubblehunt
+            'dist/**/*.html'
+          output: lychee-report.md
+          format: markdown
+          fail: true
+          jobSummary: false
+      - name: Surface broken links as annotations
+        if: failure()
+        run: |
+          test -f lychee-report.md || exit 0
+          grep -E '^\* |\[ERROR\]|\[404\]|Cannot find' lychee-report.md | head -40 | while IFS= read -r line; do
+            echo "::error title=lychee::${line}"
+          done
+      - uses: actions/upload-artifact@v5
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+
+  quality:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v5
+        with:
+          name: dist
+          path: dist
+      - name: Serve dist
+        run: |
+          python3 -m http.server 8080 --directory dist >/dev/null 2>&1 &
+          sleep 1
+      - name: Accessibility (axe-core, both themes, WCAG 2.2 AA)
+        run: |
+          mkdir -p /tmp/axe && cp .github/scripts/axe-check.mjs /tmp/axe/
+          cd /tmp/axe && npm init -y >/dev/null && npm i --no-audit --no-fund puppeteer-core@24 axe-core@4 >/dev/null
+          node axe-check.mjs
+      # Informational only: see DECISIONS.md (contrast reports not reproduced by axe/Lighthouse).
+      - name: Accessibility (pa11y-ci — axe + HTML_CodeSniffer, WCAG 2 AA, non-blocking)
+        if: always()
+        continue-on-error: true
+        run: npx -y pa11y-ci@5 --config .pa11yci.json --json > pa11y.json
+      - name: Annotate pa11y results
+        if: always()
+        run: node .github/scripts/pa11y-annotate.mjs
+      - name: Lighthouse CI (all categories ≥ 0.95)
+        if: always()
+        run: npx -y @lhci/cli@0.17 autorun
+      - name: Annotate Lighthouse results
+        if: always()
+        run: node .github/scripts/lhci-annotate.mjs

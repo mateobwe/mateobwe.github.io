@@ -1,0 +1,22 @@
+---
+/** Home page body, shared by every locale (src/pages/index.astro, src/pages/fr/index.astro). */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../sections/Hero.astro';
+import About from '../sections/About.astro';
+import Projects from '../sections/Projects.astro';
+import Credentials from '../sections/Credentials.astro';
+import Lab from '../sections/Lab.astro';
+import Contact from '../sections/Contact.astro';
+import type { PublishedLocale } from '../../i18n';
+
+interface Props { locale: PublishedLocale }
+const { locale } = Astro.props;
+---
+<BaseLayout locale={locale}>
+  <Hero locale={locale} />
+  <About locale={locale} />
+  <Projects locale={locale} />
+  <Credentials locale={locale} />
+  <Lab locale={locale} />
+  <Contact locale={locale} />
+</BaseLayout>

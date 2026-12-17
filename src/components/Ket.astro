@@ -1,0 +1,6 @@
+---
+/** Renders a section title in Dirac notation: |label⟩ */
+interface Props { label: string; as?: 'h1' | 'h2' | 'h3'; id?: string }
+const { label, as: Tag = 'h2', id } = Astro.props;
+---
+<Tag class="ket" id={id}><span class="ket__bar" aria-hidden="true">|</span>{label}<span class="ket__angle" aria-hidden="true">⟩</span></Tag>

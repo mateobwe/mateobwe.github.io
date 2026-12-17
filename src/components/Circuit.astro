@@ -1,0 +1,131 @@
+---
+/**
+ * Education / experience as a two-wire quantum circuit (data: src/data/journey.ts).
+ * Semantically an ordered list; the circuit drawing is decorative (aria-hidden).
+ * Desktop: time flows left → right. Narrow screens: top → bottom, wires become vertical.
+ */
+import Ket from './Ket.astro';
+import { journey, type JourneyStep } from '../data/journey';
+import type { PublishedLocale } from '../i18n';
+interface Props { locale: PublishedLocale }
+const { locale } = Astro.props;
+
+type Cell = { kind: 'none' | 'box' | 'measure' | 'ctrl' | 'target' | 'swap'; label?: string; accent?: boolean };
+function cells(s: JourneyStep): [Cell, Cell] {
+  switch (s.op) {
+    case 'swap':
+      return [{ kind: 'swap' }, { kind: 'swap' }];
+    case 'cx':
+      return [{ kind: 'ctrl' }, { kind: 'target' }];
+    case 'cgate':
+      return [{ kind: 'ctrl' }, { kind: 'box', label: s.gate, accent: true }];
+    case 'measure':
+      return [{ kind: 'measure' }, { kind: 'none' }];
+    default: {
+      const box: Cell = { kind: 'box', label: s.gate, accent: s.wire === 1 };
+      return s.wire === 1 ? [{ kind: 'none' }, box] : [box, { kind: 'none' }];
+    }
+  }
+}
+const linked = (s: JourneyStep) => s.op === 'swap' || s.op === 'cx' || s.op === 'cgate';
+---
+<div class="circuit">
+  <Ket label="journey" as="h3" />
+  <div class="circuit__frame">
+    <div class="circuit__init mono" aria-hidden="true"><span>|0⟩</span><span>|0⟩</span></div>
+    <ol class="circuit__steps">
+      {journey.map((s) => (
+        <li class:list={['step', { 'step--linked': linked(s) }]}>
+          {cells(s).map((c, w) => (
+            <div class:list={['wire', `wire--${w}`]} aria-hidden="true">
+              {c.kind === 'box' && <span class:list={['gate', 'mono', { 'gate--alt': c.accent }]}>{c.label}</span>}
+              {c.kind === 'measure' && (
+                <span class="gate gate--measure">
+                  <svg viewBox="0 0 32 24" width="28" height="21"><path d="M4 19a12 12 0 0 1 24 0" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M16 19 24 6" stroke="currentColor" stroke-width="1.8" /></svg>
+                </span>
+              )}
+              {c.kind === 'ctrl' && <span class="ctrl" />}
+              {c.kind === 'target' && <span class="target" />}
+              {c.kind === 'swap' && <span class="swap">×</span>}
+            </div>
+          ))}
+          <div class="step__body">
+            <p class="step__org">{s.org}</p>
+            {s[locale].map((p) => (
+              <div class="step__period">
+                <p class="step__role">{p.role}</p>
+                {p.detail && <p class="step__detail muted">{p.detail}</p>}
+                <p class="step__when mono">{p.when}</p>
+              </div>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
+<style>
+  .circuit { margin-top: var(--sp-12); --cell: 3.5rem; --line: 2px; }
+  .circuit :global(h3.ket) { font-size: var(--fs-lg); margin-bottom: var(--sp-6); }
+  .circuit__frame { display: flex; align-items: flex-start; }
+  .circuit__init { display: grid; grid-template-rows: var(--cell) var(--cell); align-items: center; color: var(--accent); padding-right: var(--sp-2); }
+  .circuit__init span:last-child { color: var(--accent-2); }
+  .circuit__steps {
+    list-style: none; margin: 0; padding: 0; flex: 1;
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  }
+  .step { position: relative; display: grid; grid-template-rows: var(--cell) var(--cell) auto; }
+
+  /* wires */
+  .wire { position: relative; display: grid; place-items: center; }
+  .wire::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: var(--line); transform: translateY(-50%); }
+  .wire--0::before { background: var(--accent); opacity: 0.75; }
+  .wire--1::before { background: var(--accent-2); opacity: 0.75; }
+  /* vertical connector for two-wire operations */
+  .step--linked::before {
+    content: ''; position: absolute; z-index: 0;
+    left: 50%; top: calc(var(--cell) / 2); height: var(--cell); width: var(--line);
+    transform: translateX(-50%); background: var(--text-muted);
+  }
+
+  .gate, .ctrl, .target, .swap { position: relative; z-index: 1; }
+  .gate {
+    display: grid; place-items: center;
+    min-width: 2.6rem; height: 2.6rem; padding: 0 0.45rem;
+    background: var(--surface); color: var(--accent);
+    border: 1.5px solid var(--accent); border-radius: var(--radius-sm);
+    font-weight: 600; font-size: var(--fs-sm); box-shadow: var(--glow);
+  }
+  .gate--alt { color: var(--accent-2); border-color: var(--accent-2); box-shadow: none; }
+  .ctrl { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--accent); box-shadow: var(--glow); }
+  .target {
+    width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid var(--accent-2); background: var(--surface);
+    background-image: linear-gradient(var(--accent-2), var(--accent-2)), linear-gradient(var(--accent-2), var(--accent-2));
+    background-size: 2px 100%, 100% 2px; background-position: center; background-repeat: no-repeat;
+  }
+  .swap { font-family: var(--font-mono); font-size: 1.6rem; line-height: 1; color: var(--text); background: var(--bg); padding: 0 0.1rem; }
+
+  .step__body { min-width: 0; overflow-wrap: break-word; padding: var(--sp-3) var(--sp-2) 0; text-align: center; display: grid; gap: var(--sp-2); align-content: start; }
+  .step__body p { margin: 0; }
+  .step__org { font-weight: 650; }
+  .step__period { display: grid; gap: 0.1rem; }
+  .step__role { font-size: var(--fs-sm); }
+  .step__detail { font-size: var(--fs-xs); }
+  .step__when { font-size: var(--fs-xs); color: var(--accent); }
+
+  /* narrow screens: wires become vertical, time flows downward */
+  @media (max-width: 52rem) {
+    .circuit__frame { flex-direction: column; }
+    .circuit__init { grid-template-rows: none; grid-template-columns: var(--cell) var(--cell); justify-items: center; padding: 0 0 var(--sp-1); }
+    .circuit__steps { grid-auto-flow: row; grid-auto-columns: auto; width: 100%; }
+    .step { grid-template-rows: none; grid-template-columns: var(--cell) var(--cell) minmax(0, 1fr); min-height: 6rem; }
+    .wire::before { top: 0; bottom: 0; left: 50%; right: auto; width: var(--line); height: auto; transform: translateX(-50%); }
+    /* one 2.6rem row at the top of each cell, so every symbol shares the same centre line */
+    .wire { grid-template-rows: 2.6rem; align-content: start; align-items: center; padding-top: var(--sp-3); }
+    .step--linked::before {
+      top: calc(var(--sp-3) + 1.3rem); left: calc(var(--cell) / 2); width: var(--cell); height: var(--line);
+      transform: translateY(-50%);
+    }
+    .step__body { text-align: left; padding: var(--sp-3) 0 var(--sp-6) var(--sp-3); }
+  }
+</style>

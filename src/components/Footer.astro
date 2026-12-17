@@ -1,0 +1,14 @@
+---
+import type { PublishedLocale } from '../i18n';
+interface Props { locale: PublishedLocale }
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container site-footer__inner mono">
+    <span>© {year} Mateo Blyweert</span>
+  </div>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--border); padding-block: var(--sp-8); margin-top: var(--sp-16); font-size: var(--fs-sm); }
+  .site-footer__inner { display: flex; gap: var(--sp-6); flex-wrap: wrap; justify-content: space-between; }
+</style>
