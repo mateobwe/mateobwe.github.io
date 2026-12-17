@@ -61,7 +61,7 @@ jobs:
           grep -E '^\* |\[ERROR\]|\[404\]|Cannot find' lychee-report.md | head -40 | while IFS= read -r line; do
             echo "::error title=lychee::${line}"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: dist
           path: dist
@@ -75,15 +75,22 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           name: dist
           path: dist
-      - name: Accessibility (pa11y-ci — axe + HTML_CodeSniffer, WCAG 2 AA)
+      - name: Serve dist
         run: |
           python3 -m http.server 8080 --directory dist >/dev/null 2>&1 &
           sleep 1
-          npx -y pa11y-ci@5 --config .pa11yci.json --json > pa11y.json
+      - name: Accessibility (axe-core, both themes, WCAG 2.2 AA)
+        run: |
+          mkdir -p /tmp/axe && cp .github/scripts/axe-check.mjs /tmp/axe/
+          cd /tmp/axe && npm init -y >/dev/null && npm i --no-audit --no-fund puppeteer-core@24 axe-core@4 >/dev/null
+          node axe-check.mjs
+      - name: Accessibility (pa11y-ci — axe + HTML_CodeSniffer, WCAG 2 AA)
+        if: always()
+        run: npx -y pa11y-ci@5 --config .pa11yci.json --json > pa11y.json
       - name: Annotate pa11y results
         if: always()
         run: node .github/scripts/pa11y-annotate.mjs
