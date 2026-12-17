@@ -1,7 +1,7 @@
 /* ==========================================================================
    Design tokens — "quantum" theme.
    Dark is the default; [data-theme="light"] overrides colors only.
-   Contrast (WCAG AA) checked for --text / --text-muted / --accent on --bg and --surface.
+   Contrast (WCAG AA, computed 2026-12-17) checked for --text / --text-muted / --accent on --bg and --surface.
    ========================================================================== */
 :root {
   /* Typography — system stacks only: zero font downloads (perf budget). */
@@ -45,11 +45,11 @@
   --surface: #0f172a;
   --surface-2: #141e36;
   --border: #22304f;
-  --text: #e6edf7;           /* 16.4:1 on --bg */
-  --text-muted: #9fb0cc;     /*  8.6:1 on --bg, 7.6:1 on --surface */
-  --accent: #5ee6ff;         /* cyan "qubit glow", 12:1 on --bg */
-  --accent-2: #b69cff;       /* violet, phase / second basis state, 8:1 on --bg */
-  --accent-ink: #04121a;     /* text on accent backgrounds */
+  --text: #e6edf7;           /* 16.7:1 on --bg, 15.2:1 on --surface */
+  --text-muted: #9fb0cc;     /*  9.0:1 on --bg,  8.1:1 on --surface */
+  --accent: #5ee6ff;         /* cyan "qubit glow", 13.3:1 on --bg */
+  --accent-2: #b69cff;       /* violet, 8.6:1 on --bg */
+  --accent-ink: #04121a;     /* text on accent backgrounds, 12.9:1 */
   --glow: 0 0 0.5rem rgb(94 230 255 / 0.45), 0 0 2rem rgb(94 230 255 / 0.15);
   --focus: #ffd166;          /* focus ring: distinct from accent */
   --shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
@@ -63,10 +63,10 @@
   --surface: #ffffff;
   --surface-2: #f0f4fb;
   --border: #cfd8e8;
-  --text: #0b1220;           /* 17:1 on --bg */
-  --text-muted: #46526b;     /*  7.4:1 on --bg */
-  --accent: #006d8a;         /*  5.6:1 on --bg, 5.9:1 on white */
-  --accent-2: #6236c9;       /*  6.9:1 on white */
+  --text: #0b1220;           /* 17.5:1 on --bg */
+  --text-muted: #46526b;     /*  7.3:1 on --bg */
+  --accent: #006d8a;         /*  5.5:1 on --bg, 5.9:1 on white */
+  --accent-2: #6236c9;       /*  7.3:1 on white */
   --accent-ink: #ffffff;
   --glow: 0 0 0.5rem rgb(0 109 138 / 0.25);
   --focus: #b45309;
